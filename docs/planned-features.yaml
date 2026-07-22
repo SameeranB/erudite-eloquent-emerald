@@ -1,6 +1,6 @@
 schema_version: 1
-last_updated: '2026-07-22T09:30:22.702613+00:00'
-last_commit: b668f52
+last_updated: '2026-07-22T09:37:05.645966+00:00'
+last_commit: '9259e21'
 changes: []
 notes: ''
 kind: planned_features
@@ -442,12 +442,14 @@ features:
     changes: []
   - id: test-harness-baseline
     title: Green baseline for battle test harness (make check)
-    status: planned
+    status: shipped
     priority: P0
-    status_note: ''
-    description: Run make check to completion, record pass/fail counts as the 
-      baseline, and document how to run filtered tests (make check TESTS="X") 
-      and watch one in mGBA.
+    status_note: 'Baseline captured 2026-07-22 at commit 9259e21954: make check exits
+      0 with 4853 PASSED / 12 KNOWN_FAILING / 7 EXPECT_FAILING / 597 TO_DO of 5469
+      total. Zero unexpected failures. Requires GNU stdbuf on PATH (see project/docs/reference/dev-environment.md).'
+    description: Green baseline recorded. Any future run showing FAIL (as 
+      opposed to KNOWN_FAILING/EXPECT_FAILING/TO_DO) or a PASSED count below 
+      4853 is a regression introduced by this fork.
     rationale: make check is the only real health signal - rom.sha1 is a 
       vanilla-only matching-build hash. Need a known-green baseline before 
       native evaluator work so regressions are attributable.
