@@ -1,0 +1,613 @@
+schema_version: 1
+last_updated: '2026-07-22T07:24:28.492451+00:00'
+last_commit: c875da5
+changes: []
+notes: ''
+kind: tech_debt
+debts:
+  - id: il2cpp-re-fragility
+    title: IL2CPP RE fragility is now a committed cost
+    status: resolved
+    priority: P1
+    what: The telemetry layer depends on hooked addresses from a 
+      reverse-engineered Unity binary.
+    why: OBSOLETE 2026-07-22 - retired by the platform migration, not by a fix. 
+      The decomp is source-level C with no reverse-engineered addresses, so the 
+      entire class of hook-fragility debt disappears. This was the single 
+      strongest technical argument for leaving BDSP.
+    impact: A game-version update (or a future Luminescent rebase to a new 
+      build) shifts every hook RVA and breaks telemetry until re-derived.
+    rough_cost: M
+    related_files:
+      - docs/codebase_docs/bdsp-telemetry-re.md
+    related_domains: []
+    origin: project/docs/tech-debt.md - Live risks
+    resolved:
+    changes: []
+  - id: rva-build-pinning
+    title: RVA build-pinning fragility
+    status: resolved
+    priority: P2
+    what: 'Hook RVAs (getCalcDamage @0x21ADDC0 etc.) are pinned to vanilla BD 1.3.0
+      build 94CEAE32. Fix: pin telemetry to method signatures + namespaces and re-derive
+      addresses per binary version via the extraction pipeline.'
+    why: OBSOLETE 2026-07-22 - no RVAs exist on the decomp; symbols are compiled
+      from source.
+    impact: 'Narrow remaining exposure: RVAs still shift on a game-version update
+      or a Lumi rebase. Re-derivation costs ~1-2h, only when the underlying game build
+      changes.'
+    rough_cost: S
+    related_files:
+      - docs/codebase_docs/bdsp-telemetry-re.md
+    related_domains: []
+    origin: project/docs/tech-debt.md - spike risks
+    resolved:
+    changes: []
+  - id: weather-ability-hook
+    title: WEATHER event misses ability-set weather
+    status: resolved
+    priority: P2
+    what: Tyranitar's Sand Stream set sand (TURN shows it) but no WEATHER event 
+      fired; Section_ChangeWeather does not catch ability-on-entry weather. The 
+      ability-set weather path still has to be found. Move-set weather (Rain 
+      Dance) also still unverified in-game.
+    why: OBSOLETE 2026-07-22 - a BDSP hook-placement bug (Section_ChangeWeather 
+      missing ability-on-entry weather). No decomp equivalent; weather-source 
+      attribution will be re-derived from scratch against the decomp battle 
+      engine as part of M2.
+    impact: Environment analysis under-reports weather it did not see start. 
+      Does not block coverage or positioning analysis.
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Telemetry event bugs 2026-06-05, 
+      follow-up (1)
+    resolved:
+    changes: []
+  - id: telemetry-event-followups
+    title: Residual telemetry event follow-ups
+    status: resolved
+    priority: P3
+    what: 'Remaining after the 2026-06-05 fix pass: (2) HPSET cause mis-maps - DamageCause
+      to name returns UNK on a move KO plus a spurious LUNARDANCE, fix the enum-to-name
+      table; (3) TERRAIN.left = 0, duration not derived; (4) pos = 5 sentinel for
+      ServerCommandExecutor-layer and benched mons - use slot as identity.'
+    why: OBSOLETE 2026-07-22 - residual follow-ups against the BDSP IL2CPP event
+      hooks. The event SCHEMA survives at 
+      project/docs/reference/telemetry-event-log.md; these specific hook gaps do
+      not.
+    impact: Cosmetic/attribution noise in the JSONL. None of these block 
+      coverage or positioning analysis.
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Telemetry event bugs 2026-06-05
+    resolved:
+    changes: []
+  - id: faint-cause-verdicts
+    title: Phase 1 debrief polish - FAINT KO cause + verdict phrasing
+    status: resolved
+    priority: P2
+    what: "FIXED 2026-06-05, pending re-verify. Two root causes for the 'other' KO
+      cause: (a) BTL_POKEPARAM.GetDeadCause is unpopulated/garbage at Section_CheckPokeDead
+      time (returns OTHER or out-of-range junk - the 84/101/106 ids were this, NOT
+      real DamageCause values; the enum is uint8_t and tops at SICK_FUNJIN = 45);
+      (b) a wrong-ordinal FaintCauseName (mapped 4 to 'move' but 4 = recoil / WAZA_KICKBACK,
+      WAZA = 3). Fix: BattleLog remembers the last HPSET cause/attacker per mon and
+      FAINT falls back to it; ordinal table corrected. Verdict phrasing tightened
+      (thresholds + caps)."
+    why: OBSOLETE 2026-07-22 - polish items on the archived BDSP debrief 
+      implementation (FaintCauseName ordinals, HPSET fallback attribution, 
+      verdict thresholds). The verdict DESIGN carries into M3; these code-level 
+      defects died with the implementation.
+    impact: 'Longer-term option if the HPSET fallback proves insufficient: enrich
+      via Section_CheckDeadAfterWazaDamage @0x21AF090, which carries attacker + waza
+      directly.'
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Phase 1 debrief polish
+    resolved:
+    changes: []
+  - id: player-facing-ui
+    title: Player-facing debrief UI does not render
+    status: resolved
+    priority: P1
+    what: "The debrief currently shows only in the debug ImGui panel. The player-facing
+      native-window v1 wrote text and called Unity GameObject.SetActive, which is
+      NOT the game's reveal path, so msgState stays Inactive and nothing renders.
+      v2 path (documented in codebase_docs/native-ui.md): MsgWindow.OpenBtlMsgWindow(MsgWindowParam)
+      @0x1FADE10 runs the real open state machine, then set_text after open."
+    why: OBSOLETE 2026-07-22 - the BDSP debrief rendered only in the ImGui debug
+      panel; the native path (MsgWindow.OpenBtlMsgWindow @0x1FADE10) was 
+      RVA-bound and is gone. Player-facing rendering is now in scope for M3 from
+      the start, using the decomp's own message-window system rather than a 
+      hooked one.
+    impact: '4 in-game spike unknowns remain; in-battle window alive at finalize is
+      timing-risky vs the field window (safe, but needs a scene-reload handoff). Shipping
+      also needs the display + hook moved outside #if DEBUG_BUILD.'
+    rough_cost: M
+    related_files:
+      - docs/codebase_docs/native-ui.md
+    related_domains: []
+    origin: project/docs/tech-debt.md - Phase 1 debrief polish
+    resolved:
+    changes: []
+  - id: build-env-linux
+    title: Build env is Linux-only (Docker standing cost)
+    status: resolved
+    priority: P3
+    what: ExLaunch does not build natively on macOS; handled by the docker/ env 
+      (built + compile-verified 2026-06-04). The image MUST stay on the 
+      devkitpro/devkita64:20241023 tag - latest (gcc 15) fails the fork's 
+      constexpr.
+    why: OBSOLETE 2026-07-22 - the decomp builds natively on macOS Apple Silicon
+      via devkitARM. No Docker, no Rosetta, no Wine. Directly resolved by the 
+      migration.
+    impact: The Docker daemon must be up each session (open -a Docker) and the 
+      toolchain pin must hold; do not bump the image blindly.
+    rough_cost: XS
+    related_files:
+      - docs/codebase_docs/dev-environment.md
+    related_domains: []
+    origin: project/docs/tech-debt.md - Live risks
+    resolved:
+    changes: []
+  - id: disk-space
+    title: Disk space watch
+    status: resolved
+    priority: P3
+    what: 'The 97% / 13 GiB scare cleared (~37 GiB free as of 2026-06-04) but remains
+      a recurring watch: the Docker image is 2.74 GB and extracting the BDSP NSPs
+      (~7 GB) plus Lumi romfs (1.2 GB) eats into it.'
+    why: OBSOLETE 2026-07-22 - the BDSP working set (8.3 GB IL2CPP spike, 400 MB
+      Docker artifacts, NSPs) was deleted in the migration; ~9 GB reclaimed.
+    impact: 'Silent, hard-to-diagnose corruption of extracted artifacts. Fix: df -h
+      before any large extract, prune dangling Docker layers, do not unpack assets
+      you do not need yet.'
+    rough_cost: XS
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Live risks
+    resolved:
+    changes: []
+  - id: subsdk-slot-collision
+    title: subsdk loader-slot collision
+    status: resolved
+    priority: P2
+    what: "Our from-source build emits subsdk9; Lumi ships subsdk1 - different loader
+      slots, both hook nnMain. Shipping both = double-hook. Rule: deploy our subsdk9
+      ALONE, never also drop Lumi's prebuilt subsdk1; if a future step pulls in Lumi's
+      distribution, strip its subsdk1."
+    why: OBSOLETE 2026-07-22 - subsdk loader slots are a Switch/ExLaunch concept
+      with no decomp equivalent.
+    impact: A double-hook at boot. See dev-environment.md, Ryujinx run target.
+    rough_cost: XS
+    related_files:
+      - docs/codebase_docs/dev-environment.md
+    related_domains: []
+    origin: project/docs/tech-debt.md - Live risks
+    resolved:
+    changes: []
+  - id: gui-bound-iteration
+    title: Iteration is GUI-bound
+    status: resolved
+    priority: P3
+    what: Ryujinx 1.2.0 has no headless boot, so every test cycle needs a manual
+      GUI launch plus ZL+ZR and clicks.
+    why: OBSOLETE 2026-07-22 - Ryujinx had no headless boot, forcing a GUI cycle
+      per test. The decomp has test/battle/, an automated battle-test framework 
+      that runs headless.
+    impact: Slows every telemetry iteration; blocks any automated in-game 
+      regression testing.
+    rough_cost: M
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Live risks
+    resolved:
+    changes: []
+  - id: env-positioning-hooks
+    title: Two of three telemetry diagnostics were unhooked
+    status: resolved
+    priority: P1
+    what: 'Coverage was built first (getCalcDamage DMG hook, 2026-06-05) leaving environment
+      (field/weather-state hook) and positioning (switch/party + turn-boundary hooks)
+      unfound - centerpiece 1/3 hooked. Fix: re-run the extraction pipeline against
+      those namespaces, ~1-2h each.'
+    why: All three dimensions are required by the vision centerpiece.
+    impact: 'Resolved: TURN/SWITCH/MOVE/FAINT/TERRAIN/HPSET all hooked and firing
+      by 2026-06-05, and Phase 1 renders all three dimensions. Residual: WEATHER on
+      ability-set weather (tracked separately).'
+    rough_cost: M
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Live risks
+    resolved:
+      date: '2026-06-05'
+      commit: 09a2394
+    changes: []
+  - id: hpset-dormancy
+    title: HPSET hook dormant
+    status: resolved
+    priority: P2
+    what: HPSET was pointed at putSimpleHp (SimpleDamage/residual only, 0 
+      fires). Re-pointed to ServerCommandExecutor.HPMinus @0x1F1D640, the 
+      all-HP-loss apply point.
+    why: HPSET supplies authoritative hp.after and ko flags that the analyzer 
+      and FAINT attribution depend on.
+    impact: Now fires on move damage with authoritative hp.after / ko. Residual 
+      cause-mapping bug tracked under telemetry-event-followups.
+    rough_cost: XS
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md
+    resolved:
+      date: '2026-06-05'
+      commit: 09a2394
+    changes: []
+  - id: spread-per-target
+    title: Telemetry feasibility - per-target firing for spread moves
+    status: resolved
+    priority: P1
+    what: The deferred worry that getCalcDamage might not fire per-target for 
+      spread doubles moves - the go/no-go readback gate before scaling 
+      telemetry.
+    why: The curriculum is VGC doubles; per-target damage attribution is 
+      required for the coverage diagnostic.
+    impact: 'Empirically closed: a Surf in a doubles battle produced two DMG events
+      (one per opponent, targetDmgRatio 3072, spreadHit true), effectiveness correct,
+      no crash. Spike C6-C8 done.'
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - spike risks
+    resolved:
+      date: '2026-06-05'
+      commit: 558fc2e
+    changes: []
+  - id: encounter-table-rewrite
+    title: Encounter-table rewrite is broad content work
+    status: open
+    priority: P2
+    what: Every route wild table must be filtered to base forms + region-gated 
+      (National Dex) via BDSP data tables (Imposters Ordeal / Batch Editor, 
+      Windows .NET).
+    why: 'Large, mechanical and error-prone. Fix: build a canonical base-form map
+      once (including all baby forms) and apply it table by table; treat the region-to-area
+      ordering as a spec input.'
+    impact: A content-phase cost that scales with the number of routes; mistakes
+      are silent (a wrong spawn) rather than crashing.
+    rough_cost: L
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - roster mechanic risks
+    resolved:
+    changes: []
+  - id: curriculum-encounter-pacing
+    title: Curriculum / encounter pacing coupling
+    status: open
+    priority: P2
+    what: The base-form pool reachable by each gym must let the player raise a 
+      viable team for that gym's concept - doubles gyms G4+ especially need 
+      evolved mons in time.
+    why: The base-form-only roster rule couples encounter gating to the gym 
+      syllabus.
+    impact: 'If gating is mis-paced a gym becomes unwinnable with the available pool.
+      Fix: cross-check encounter gating against the gym syllabus and realistic evolution
+      timing before locking routes.'
+    rough_cost: M
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - roster mechanic risks
+    resolved:
+    changes: []
+  - id: evolution-completeness-audit
+    title: Evolution-method completeness audit
+    status: open
+    priority: P2
+    what: Catching only base forms means every line must be completable solo - 
+      trade evos route through the new story NPCs, and any other 
+      trade/trade-item evos must be covered too.
+    why: A missed line = a permanently un-evolvable Pokemon.
+    impact: 'Fix: audit the full National-Dex evolution graph for trade/special methods
+      and ensure each has a path (NPC or method patch).'
+    rough_cost: M
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - roster mechanic risks
+    resolved:
+    changes: []
+  - id: trade-evo-npc-cost
+    title: Trade-evo NPC content cost
+    status: open
+    priority: P3
+    what: ~30+ trade and trade-item lines each want a scripted NPC plus a story 
+      beat.
+    why: Real content and EvScript work, not a data toggle.
+    impact: 'Fix: consider a shared themed facility to amortize the scripting while
+      keeping per-line story flavor.'
+    rough_cost: L
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - roster mechanic risks
+    resolved:
+    changes: []
+  - id: region-area-ordering
+    title: Region to map-area ordering undefined
+    status: open
+    priority: P2
+    what: 'Region-to-map-area ordering for encounter tables is undefined. NOTE 2026-07-22:
+      originally scoped against Sinnoh/BDSP; the base is now Hoenn/pokeemerald, so
+      the mapping must be redone against the new region entirely.'
+    why: It gates the encounter-table rewrite.
+    impact: 'No encounter work can start until the ordering spec exists. Fix: define
+      the ordering spec first.'
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - roster mechanic risks
+    resolved:
+    changes: []
+  - id: windows-data-tooling
+    title: Data tooling is Windows .NET only
+    status: resolved
+    priority: P3
+    what: Imposters Ordeal, BDSP Repacker, BDSP Batch Editor, ev-as (EvScript 
+      assembler) and UABEA are all Windows .NET.
+    why: OBSOLETE 2026-07-22 - BDSP data editing required Windows .NET tools 
+      under Wine/VM. Decomp data is plain-text C, .inc, and JSON, edited 
+      natively; Porymap 6.3.1 ships arm64 as the default macOS build.
+    impact: A content-phase cost; does not affect the telemetry/mod code path.
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Live risks
+    resolved:
+    changes: []
+  - id: fork-source-control
+    title: Fork edits were not version-controlled
+    status: resolved
+    priority: P1
+    what: Our fork edits lived under gitignored build/ and were untracked. Now 
+      the mod lives in its own private repo SameeranB/erudite-eloquent-mod as a 
+      git submodule of this project at build/Luminescent_ExLaunch (pinned 
+      commit), upstream=TeamLumi pull-only, push disabled; clone --recursive 
+      ships both.
+    why: Code was accumulating with no history or backup.
+    impact: 'Workflow caveat (the standard submodule two-step): commit + push inside
+      the submodule first, then git add build/Luminescent_ExLaunch in the parent to
+      bump the pointer and commit. config.cmake stays gitignored (machine-local LAN
+      IP) so it must be regenerated per machine.'
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Live risks
+    resolved:
+      date: '2026-06-04'
+      commit: 0c7fdd8
+    changes: []
+  - id: devkitpro-toolchain
+    title: devkitPro/devkitA64 build toolchain
+    status: resolved
+    priority: P2
+    what: devkitPro/devkitA64 was absent; now baked into the docker/ build image
+      (devkitpro/devkita64:20241023, gcc 14.2). Base RomBase compiles 
+      end-to-end.
+    why: Needed from spike step C7 onward to build anything for the Switch 
+      target.
+    impact: "Pin caveat: the image MUST stay on the 20241023 tag - latest (gcc 15)
+      fails the fork's constexpr. Do not bump blindly."
+    rough_cost: XS
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - spike risks
+    resolved:
+      date: '2026-06-04'
+      commit: d894a17
+    changes: []
+  - id: platform-undecided
+    title: Platform not chosen
+    status: resolved
+    priority: P1
+    what: The base platform was undecided between BDSP/Luminescent and decomp 
+      candidates (pokeemerald-expansion, pokeplatinum).
+    why: The spike retired the IL2CPP RE-difficulty risk, so the call could be 
+      made.
+    impact: Committed to BDSP/Luminescent (design-doc 8.2). Decomp candidates - 
+      including the pokeemerald-expansion tree this repo was seeded from - are 
+      dropped from the live plan and retained only for the record.
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Resolved
+    resolved:
+      date: '2026-06-04'
+      commit: 0c7fdd8
+    changes: []
+  - id: stacked-code-modules
+    title: Stacked code modules
+    status: resolved
+    priority: P2
+    what: The earlier plan was a separate BDSP_rombase module stacked on 
+      Luminescent's exefs/subsdk1.
+    why: Resolved by building on the official TeamLumi/Luminescent_ExLaunch fork
+      and adding telemetry hooks alongside theirs - one code module, supported 
+      path, no stacking.
+    impact: 'Residual: still a modded binary, so RVA re-derivation exposure remains
+      (tracked separately).'
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Resolved
+    resolved:
+      date: '2026-06-04'
+      commit: 0c7fdd8
+    changes: []
+  - id: re-target-choice
+    title: RE target choice (vanilla vs modded)
+    status: resolved
+    priority: P3
+    what: SUPERSEDED. The spike deliberately ran on vanilla BD 1.3.0 to isolate 
+      RE difficulty, while the eventual build is on Lumi's patched main.
+    why: Isolating RE difficulty was the right call for the spike, but it left 
+      an address-provenance gap.
+    impact: Folded into the RVA re-derivation risk (rva-build-pinning), where it
+      was empirically closed for Lumi 2.2F.
+    rough_cost: XS
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Resolved
+    resolved:
+      date: '2026-06-04'
+      commit: 0c7fdd8
+    changes: []
+  - id: not-a-repo
+    title: Project was not a git repo
+    status: resolved
+    priority: P3
+    what: git init plus a hardened .gitignore; game files and keys are 
+      gitignored.
+    why: Game files, NSPs and prod/title keys must never be committed.
+    impact: Doc last_commit stamps now track HEAD.
+    rough_cost: XS
+    related_files: []
+    related_domains: []
+    origin: project/docs/tech-debt.md - Resolved
+    resolved:
+      date: '2026-06-04'
+      commit: d894a17
+    changes: []
+  - id: build-unverified
+    title: macOS build never run on this tree
+    status: open
+    priority: P1
+    what: The devkitARM toolchain is not installed and no ROM has been produced 
+      from this checkout. The migration is structurally complete but 
+      functionally unproven.
+    why: The entire rationale for leaving BDSP was that this base builds 
+      natively on Apple Silicon. That claim is research-backed but not 
+      demonstrated on this machine.
+    impact: 'If the build fails, M1 slips and the platform decision is reopened. Known
+      macOS trap: BSD sed vs GNU sed - needs brew install gnu-sed coreutils libpng
+      alongside dkp-pacman -S gba-dev.'
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: ''
+    resolved:
+    changes: []
+  - id: ii-config-stale
+    title: ii project config points at the old tree
+    status: open
+    priority: P2
+    what: "PARTIALLY FIXED 2026-07-22: .ii/config/constitution.yaml corrected - name
+      is now erudite-eloquent-emerald, commit_id c875da5, and the telemetry-analyzer
+      subproject root re-pointed to project/tools/telemetry_analyzer (it previously
+      resolved to the decomp's own build tools). STILL OPEN: .ii/graph.db was carried
+      over from the BDSP tree and indexes deleted files; it needs a full rescan against
+      the decomp, which is a large tree (~10k source files) and has not been run."
+    why: The .ii directory was copied wholesale during the migration and never 
+      re-pointed.
+    impact: Any ii scan, graph query, or subproject-scoped operation reads the 
+      wrong tree or the wrong root. Silently wrong rather than loudly broken.
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: ''
+    resolved:
+    changes: []
+  - id: ii-docs-upstream-collision
+    title: ii docs writes into upstream's mdbook directory
+    status: open
+    priority: P2
+    what: ii docs persists current-state.yaml, planned-features.yaml and 
+      tech-debt.yaml into the root docs/ directory, which upstream owns as an 
+      mdbook (book.toml, SUMMARY.md, CHANGELOG.md, tutorials/, install/). 
+      Project-authored material was deliberately namespaced under project/ to 
+      keep upstream merges clean; ii docs bypasses that.
+    why: ii docs treats docs/ as a fixed location. The decomp occupying the same
+      path is a collision the namespacing scheme was designed to prevent.
+    impact: No filename collisions today, so nothing breaks now. But every 
+      upstream rebase carries these files as diff noise in a directory we do not
+      own, and an upstream file added at the same name would conflict.
+    rough_cost: S
+    related_files: []
+    related_domains: []
+    origin: ''
+    resolved:
+    changes: []
+  - id: telemetry-schema-realignment
+    title: Telemetry schemas are shaped to BDSP output
+    status: open
+    priority: P2
+    what: project/tools/telemetry_analyzer/schemas/ (9 JSON schemas) and the 
+      validator were written against BDSP event output - field names, identity 
+      model and event taxonomy all reflect the IL2CPP hook surface. The decomp 
+      battle engine exposes different structures.
+    why: The harness was preserved because its structure and its 32 pytest cases
+      are worth keeping, but its contract was defined by the old platform.
+    impact: The validator will reject or mis-parse decomp-emitted logs until the
+      schemas are re-derived. Blocks M2 acceptance, which is defined as passing 
+      the host validator.
+    rough_cost: M
+    related_files: []
+    related_domains: []
+    origin: ''
+    resolved:
+    changes: []
+  - id: upstream-rebase-policy
+    title: Upstream tracking strategy undecided
+    status: open
+    priority: P2
+    what: The fork is pinned to expansion/1.16.2 with an upstream remote wired, 
+      but no policy exists for whether to rebase onto future 1.16.x/1.17 
+      releases or hard-fork once mod code lands.
+    why: Carried over as an open question from the base-migration plan. Cheap to
+      defer while the tree is pristine; expensive once battle-engine code is 
+      modified.
+    impact: 1.16.0 already demonstrated the cost - gEnemyParty became 
+      gParties[B_TRAINER_OPPONENT_A], source-breaking for forks. Deciding late 
+      means absorbing that class of break without a plan.
+    rough_cost: M
+    related_files: []
+    related_domains: []
+    origin: ''
+    resolved:
+    changes: []
+  - id: ruleset-snapshot-pinning
+    title: Showdown tier data pin not yet established
+    status: open
+    priority: P2
+    what: The plan calls for a pinned @pkmn/dex snapshot generating a committed 
+      ROM-native tier table, plus a manual override layer for edge cases. No 
+      version is pinned, no importer exists, no override policy is written.
+    why: Deliberate design choice to avoid tracking monthly-shifting live tiers,
+      recorded in the base-migration plan but not yet implemented.
+    impact: 'Blocks M4. Also carries a licensing obligation: ship the MIT notice and
+      Smogon/Showdown attribution, and do not bundle Smogon written analyses or sample-set
+      prose.'
+    rough_cost: M
+    related_files: []
+    related_domains: []
+    origin: ''
+    resolved:
+    changes: []
+  - id: frontier-modern-mechanics
+    title: Battle Frontier parity with Gen 9 mechanics unverified
+    status: open
+    priority: P2
+    what: The education arc designates the Battle Frontier as the path to 
+      Pokemon Champion. The expansion inherits Frontier from pret/pokeemerald, 
+      but Frontier uses legacy party-generation and battle-setup code paths that
+      predate the modern mechanics layer.
+    why: Flagged as a validate-early risk in the base-migration plan and still 
+      unvalidated.
+    impact: If Terastal or Gen 9 movesets misbehave inside Frontier facilities, 
+      the designed endgame needs either integration work or a redesign. Cheaper 
+      to discover before the content phase commits to it.
+    rough_cost: M
+    related_files: []
+    related_domains: []
+    origin: ''
+    resolved:
+    changes: []

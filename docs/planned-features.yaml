@@ -1,0 +1,420 @@
+schema_version: 1
+last_updated: '2026-07-22T07:16:52.553275+00:00'
+last_commit: c875da5
+changes: []
+notes: ''
+kind: planned_features
+features:
+  - id: spike-telemetry
+    title: BDSP telemetry de-risking spike
+    status: shipped
+    priority: P0
+    status_note: '[ARCHIVED - BDSP PLATFORM] Shipped on BDSP/Luminescent and superseded
+      by the 2026-07-22 migration to pokeemerald-expansion. Retained as a record of
+      why the platform decision was made and what it cost. No bearing on the current
+      base.'
+    description: 'De-risking spike, not a feature: prove BDSP can yield rich battle
+      telemetry. Extraction pipeline NSP -> dump.cs/il2cpp.h/script.json; battle hook
+      targets located; empirical hook->log->readback in a real doubles battle.'
+    rationale: The platform decision hinged on whether IL2CPP RE on a Unity 
+      Switch title was tractable enough to hook {move type, damage, target}.
+    related_domains: []
+    related_files:
+      - docs/codebase_docs/bdsp-telemetry-re.md
+      - docs/BDSP Battle-Telemetry MVP.md
+      - docs/spike-checklist.md
+    acceptance:
+      - Extraction pipeline working (NSP -> dump.cs/il2cpp.h/script.json) - done
+      - 'Battle hook targets located: Section_CalcDamage.getCalcDamage @0x21ADDC0
+        primary; backups Section_SimpleDamage.putSimpleHp @0x21CC490, BattleEventLauncher.Event_CalcDamage
+        @0x1D14710, Pml.Battle CalcDamage @0x1882CA0 - done'
+      - Empirical hook->log->readback (C6-C8), spread move fires per-target - 
+        done 2026-06-05
+    out_of_scope: []
+    origin: project/docs/planned-features.md section 0
+    shipped:
+      date: '2026-06-05'
+      commit: 558fc2e
+    changes: []
+  - id: dev-loop-bootstrap
+    title: Dev-loop bootstrap (walking skeleton)
+    status: shipped
+    priority: P0
+    status_note: '[ARCHIVED - BDSP PLATFORM] Shipped on BDSP/Luminescent and superseded
+      by the 2026-07-22 migration to pokeemerald-expansion. Retained as a record of
+      why the platform decision was made and what it cost. No bearing on the current
+      base.'
+    description: Prove the full developer loop end-to-end with a trivial change.
+      Run target = Ryujinx-successor emulator, build target 
+      RomBase_release_ryujinx, deployed into the emulator LayeredFS mod dir for 
+      title 0100000011D90000. First observable signal = the rombase debug logger
+      line (the same channel telemetry uses).
+    rationale: Plumbing, not a feature, but it gates everything; the unproven 
+      half was deploy -> run -> observe.
+    related_domains: []
+    related_files:
+      - docs/codebase_docs/dev-environment.md
+    acceptance:
+      - Clone TeamLumi/Luminescent_ExLaunch to build/Luminescent_ExLaunch; 
+        Docker build env; base RomBase compiles to subsdk9 + main.npdm - done
+      - config.cmake written (logger on, Ryujinx target, Diamond variant) - done
+      - Trivial edit >>> WALKING-SKELETON-A v1 <<< in src/mod/main.cpp baked 
+        into subsdk9, verified via strings - done
+      - logger_server.py 3080 stood up, host receive-half proven - done
+      - Logger IP fix 127.0.0.1 -> host LAN IP 192.168.1.5 (Ryujinx guest 
+        loopback is not host) - done
+      - 'USER one-time GUI setup: firmware installed from Steam Deck, BDSP NSPs registered
+        as v1.3.0 into in-project game/, Internet Access on - done'
+      - 'Booted, logger received RomBase Loaded! then the skeleton line then Detected
+        version: 1.3.0 - done'
+    out_of_scope:
+      - Shipping Lumi prebuilt subsdk1 alongside our subsdk9 (different loader 
+        slots, would double-hook)
+      - Deploying the .ips (not needed)
+      - TeamLumi Gamedata + PKHeX data repos - deferred to the content phase
+    origin: project/docs/planned-features.md section A
+    shipped:
+      date: '2026-06-04'
+      commit: 0c7fdd8
+    changes: []
+  - id: dev-tooling
+    title: Dev-tooling survey + on-demand battle trigger
+    status: shipped
+    priority: P0
+    status_note: '[ARCHIVED - BDSP PLATFORM] Shipped on BDSP/Luminescent and superseded
+      by the 2026-07-22 migration to pokeemerald-expansion. Retained as a record of
+      why the platform decision was made and what it cost. No bearing on the current
+      base.'
+    description: 'Survey the fork dev/debug tooling and add an on-demand doubles-battle
+      trigger. The fork ships a rich ImGui debug menu (ZL+ZR, all #if DEBUG_BUILD,
+      already on in our Debug build) plus working C++ battle-setup wrappers (sp_wild_battle_set_extra.cpp:
+      CreateSimpleParty -> SetupBattleWild -> EncountStart) and DOUBLE-rule forcing
+      (trainer_double_battle.cpp), so the trigger is mostly reuse. New Battle Tool
+      header: two enemy slots (species/level/4 moves) and Start Doubles Battle; party
+      building moved to the Pokemon Tool (give/clear).'
+    rationale: Iterating on telemetry needs battles on demand (especially 
+      doubles + spread moves); playing through the game each cycle is untenable 
+      on a GUI-bound, no-headless Ryujinx loop.
+    related_domains: []
+    related_files:
+      - docs/codebase_docs/dev-tooling.md
+      - build/Luminescent_ExLaunch/src/mod/ui/tools/battle_tool.h
+      - build/Luminescent_ExLaunch/src/mod/ui/base/element.h
+      - build/Luminescent_ExLaunch/src/mod/ui/base/window.h
+      - build/Luminescent_ExLaunch/src/mod/ui/ui.cpp
+    acceptance:
+      - B1 survey written to codebase_docs/dev-tooling.md - done
+      - B1a Battle Tool renders a wild double correctly in-game (the earlier 
+        crash was an empty player party) - done
+      - 'B1b: remove Give Player Party from Battle Tool, add Clear Party to Pokemon
+        Tool - done'
+      - B1b default enemy duo = a real validation pair (Tyranitar + Politoed) at
+        max level in the players current party, read at battle launch; 
+        collective moveset exercises spread move, weather move, terrain move, 
+        type variety for super-effective and resisted hits, mixed 
+        phys/spec/status plus a priority move - done
+    out_of_scope:
+      - Trainer-doubles fallback (not needed)
+      - Putting the weather move on the player party (superseded - 
+        weather/terrain go on the enemy so the AI triggers WEATHER/TERRAIN)
+    origin: project/docs/planned-features.md section B/B1/B1a/B1b
+    shipped:
+      date: '2026-06-05'
+      commit: 0c7fdd8
+    changes: []
+  - id: post-battle-analysis
+    title: Post-battle analysis layer - the centerpiece
+    status: planned
+    priority: P0
+    status_note: 'RESET 2026-07-22. Reached working in-game on BDSP (Phase 1, 2026-06-05):
+      telemetry -> BattleLog accumulator -> battle-end hook -> C++ analyzer -> ImGui
+      debrief rendering COVERAGE/POSITIONING/ENVIRONMENT verdicts. That implementation
+      is archived, not portable. The DESIGN carries over (project/docs/reference/telemetry-event-log.md,
+      battle-ui.md); the code does not. Now milestone M3, blocked on M1 (buildable
+      base) and M2 (native telemetry).'
+    description: "Battle-event logging (moves+types, per-type damage dealt/taken,
+      switches+timing, field/weather state, KOs, player bench) feeding a post-battle
+      analyzer that computes aggregate diagnostics (environment value differential,
+      offensive/defensive coverage gaps, matchup quality over time, bench utilization)
+      and maps patterns to thematic verdicts across three dimensions: environment,
+      coverage, positioning. Diagnostic, not move-by-move; post-battle only. Schema
+      in codebase_docs/telemetry-event-log.md (capture-first, JSONL, omniscient, per-turn
+      snapshots). Implementation: C++ hooks in ExLaunch added alongside TeamLumi's;
+      in-mod BattleLog accumulator reset on START; battle-end hook BattleProc.UpdateMainFinalize
+      @0x187DA00 triggers the analyzer; ImGui Battle Debrief panel + [DEBRIEF-BEGIN/END]
+      log block. tools/telemetry_analyzer/ is the host reference implementation whose
+      math and type chart were ported to C++."
+    rationale: "The vision centerpiece: practice fights surface one concept, leader
+      fights surface all of a gym's, with a grade decoupled from win/loss. This is
+      what drove the platform decision."
+    related_domains: []
+    related_files:
+      - docs/codebase_docs/telemetry-event-log.md
+      - docs/codebase_docs/bdsp-telemetry-re.md
+      - docs/codebase_docs/native-ui.md
+      - tools/telemetry_analyzer/
+    acceptance:
+      - Coverage DMG hook on getCalcDamage, fires per-target for spread moves, 
+        effectiveness correct - done 2026-06-05 (submodule 558fc2e)
+      - START team-snapshot hook, full both-teams detail - done 2026-06-05 
+        (submodule 96737de)
+      - TURN/SWITCH/MOVE/FAINT firing with a real turn index t on every event - 
+        done 2026-06-05 (submodule e55a1ec)
+      - TERRAIN verified; HPSET re-pointed to ServerCommandExecutor.HPMinus 
+        @0x1F1D640 and firing on move damage - done
+      - 'In-mod analyzer + end-of-battle debrief for any dev-menu battle: COVERAGE
+        Fighting 409/Rock 118, POSITIONING KO sequence, ENVIRONMENT SAND/GRASSY, VERDICTS
+        - done 2026-06-05 (submodule 09a2394)'
+      - Validator clean, 0 issues
+      - WEATHER verified for both move-set and ability-set weather - NOT done
+      - 'Player-facing debrief UI outside #if DEBUG_BUILD - NOT done'
+    out_of_scope:
+      - Mid-battle dialogue / live callouts - dropped
+      - Move-by-move or per-turn references in the verdicts (granularity is 
+        middle/diagnostic)
+    origin: project/docs/planned-features.md section 1
+    shipped:
+    changes: []
+  - id: team-builder
+    title: Team Builder key item
+    status: planned
+    priority: P1
+    status_note: 'Design spec preserved at project/docs/reference/team-builder-design.md
+      and unchanged by the migration - it was never implemented on BDSP, so nothing
+      was lost. Now milestone M5. The decomp gives it a better substrate than BDSP
+      did: src/data/trainers.party accepts Showdown team syntax directly.'
+    description: 'A special key item that opens a team build-and-evaluate tool: build
+      teams easily, a per-mon detail view (ability, types, moves, stats), per-mon
+      synergy eval (moveset x stats x ability coherence, e.g. a physical attacker
+      carrying special moves, an ability unused by the set), and a team-level eval
+      (offensive + defensive type coverage, role balance, and risks/weaknesses surfaced
+      - shared threats, 4x weaks, speed gaps).'
+    rationale: Strand B centerpiece (teaching team prep) and the 
+      static/pre-battle complement to the dynamic post-battle evaluator. The 
+      telemetry START event already emits the exact per-mon record the Builder 
+      needs, so it and the evaluator share one team-analysis engine 
+      (tools/telemetry_analyzer/ type-chart + coverage/role math is the 
+      prototype). Ties to the Gym 8 Team Building curriculum.
+    related_domains: []
+    related_files:
+      - docs/codebase_docs/team-builder-design.md
+    acceptance:
+      - Assemble/edit a team in-tool
+      - Per-mon detail view
+      - Per-mon synergy evaluation
+      - Team-level coverage, role balance and surfaced risks
+      - One shared team-analysis engine consumed by both this and the 
+        post-battle evaluator
+    out_of_scope:
+      - 'Open sub-decisions: UI surface (reuse a fast ImGui-style overlay vs a proper
+        player-facing native menu - the dev-menu ImGui is debug-only, a shipped tool
+        likely needs real UI); availability (key item from early game vs unlocked/gym-gated);
+        confirm de-risks means surface team risks/threats (assumed)'
+    origin: project/docs/planned-features.md section 9
+    shipped:
+    changes: []
+  - id: gym-curriculum
+    title: Gym arc / curriculum (8 gyms + E4 + postgame)
+    status: planned
+    priority: P1
+    status_note: Substantially strengthened by the migration. On BDSP the 
+      story/dialogue rewrite was gated by a binary text ceiling - the single 
+      strongest product reason for leaving. The decomp exposes all dialogue as 
+      plain-text C/.inc and supports poryscript, so gym curriculum, rewritten 
+      NPC dialogue, and route-trainer question gating (multichoice -> VAR_RESULT
+      -> skip or fall through to trainerbattle) need no engine modification. Now
+      milestone M6, built town by town, linearly.
+    description: Singles G1-3 (fundamentals/tempo/attrition) then doubles G4-8 
+      (doubles/speed control/weather/support/team building). Per gym ~4 
+      concepts, one per non-leader trainer, with per-trainer fixed teams built 
+      to surface each concept. Practice battles give post-battle concept advice;
+      the leader has their own team plus a debrief and a grade decoupled from 
+      win/loss.
+    rationale: ''
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: project/docs/planned-features.md section 2
+    shipped:
+    changes: []
+  - id: fixed-team-practice
+    title: Fixed-team practice battles
+    status: planned
+    priority: P2
+    status_note: 'Unchanged in intent. The decomp offers a mechanism BDSP did not:
+      test/battle/ is an automated battle-test framework usable for fixed-team drills
+      and for validating the evaluator without manual play.'
+    description: Reuse a rental/temp-party pattern (e.g. Platinum Battle 
+      Factory) to swap a fixed team in for a practice battle and restore the 
+      player team afterwards.
+    rationale: ''
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: project/docs/planned-features.md section 3
+    shipped:
+    changes: []
+  - id: postgame-ladder
+    title: Postgame world-champion ladder
+    status: planned
+    priority: P2
+    status_note: Unchanged in intent. Depends on the Battle Frontier endgame, 
+      whose Gen 9 mechanics parity is unverified - see tech debt 
+      frontier-modern-mechanics.
+    description: Reuse the Battle Tower / Battle Frontier facility as the 
+      world-champion ladder. Low-risk.
+    rationale: ''
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: project/docs/planned-features.md section 4
+    shipped:
+    changes: []
+  - id: team-prep-qol
+    title: Team-prep QoL
+    status: shipped
+    priority: P2
+    status_note: '[ARCHIVED - BDSP PLATFORM] Shipped as BDSP/Luminescent-era work.
+      Re-evaluate what the expansion already provides before rebuilding any of it.'
+    description: Destiny Knot, Bottle Caps/Hyper Training, Mints, modern EV 
+      training and the IV checker are native on Gen 8 (and Luminescent layers 
+      its own QoL), so the punishing-grind problem largely does not arise - 
+      unlike the dropped decomp paths which would have needed backports.
+    rationale: ''
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: project/docs/planned-features.md section 5
+    shipped:
+    changes: []
+  - id: standard-content
+    title: Standard content
+    status: planned
+    priority: P2
+    status_note: 'Retargeted 2026-07-22 onto the decomp. Note the base game changes:
+      content is now authored against Hoenn/pokeemerald rather than Sinnoh/BDSP, so
+      any region-specific planning inherited from the BDSP era needs revisiting.'
+    description: Gym maps and scripts, NPC tutors, trainer/team data, and all 
+      lesson/advice/debrief text.
+    rationale: ''
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: project/docs/planned-features.md section 6
+    shipped:
+    changes: []
+  - id: base-form-encounters
+    title: Base-form-only wild encounters (roster mechanic)
+    status: planned
+    priority: P1
+    status_note: Retargeted 2026-07-22. Concept unchanged; the BDSP-era 
+      implementation path (Imposter's Ordeal + romfs repack under Wine) is void.
+      Decomp encounter tables are plain-text data, edited natively - cheaper 
+      than before. Needs re-scoping against decomp data formats.
+    description: 'Wild encounters spawn only the lowest evolution stage of each line;
+      if a line has a baby form, the baby is what spawns (Pichu not Pikachu, Igglybuff,
+      Riolu, Azurill, Budew, Tyrogue, Elekid, Magby, Smoochum, Bonsly, Mime Jr., Happiny,
+      Munchlax, Mantyke, Wynaut, Chingling, Cleffa). Single-stage Pokemon spawn as
+      themselves; legendaries/mythicals are static/scripted encounters only. Roster
+      = National Dex, geographically gated - later parts of the map host later regions
+      (Kanto/early through Paldea) mapped onto the Sinnoh route progression. Lore
+      frame: Pokemon are born in their baby form and evolve only through strong bonds
+      with trainers and challenges they would not face in the wild; friendship evolutions
+      literally encode the bond rule.'
+    rationale: 'The roster decision IS a mechanic and reinforces Strand B: the wild
+      only gives weak base forms, so every viable competitive Pokemon must be raised
+      and evolved by the player. The mechanic is the lesson.'
+    related_domains: []
+    related_files: []
+    acceptance:
+      - Build a canonical base-form map across the National Dex including all 
+        baby forms
+      - Define the region -> Sinnoh map-area ordering (open sub-item, gates the 
+        rewrite)
+      - Rewrite every route wild encounter table to base forms + region gate via
+        BDSP data tables (Imposters Ordeal / Batch Editor)
+      - 'Curriculum pacing cross-check: the base-form pool reachable by each gym must
+        let the player raise a viable team for that gym concept (doubles gyms G4+
+        need evolved mons in time)'
+    out_of_scope:
+      - Trainer/leader fixed teams and the players raised team - the base-form 
+        restriction is wild-encounters-only, those can be fully evolved
+    origin: project/docs/planned-features.md section 7
+    shipped:
+    changes: []
+  - id: trade-evo-npcs
+    title: Special-evolution NPCs (trade-evo replacement)
+    status: planned
+    priority: P1
+    status_note: Retargeted 2026-07-22. Concept unchanged. Evolution methods and
+      the replacement NPCs are now source-level edits plus poryscript, rather 
+      than Windows .NET data tooling.
+    description: Trade evolutions (Machoke->Machamp, Kadabra->Alakazam, 
+      Haunter->Gengar, Graveler->Golem, and trade-item evos like Slowking, 
+      Politoed, Steelix) cannot rely on real trading in a single-player hack. 
+      Instead of silently patching them to item/level evos, add dedicated NPCs 
+      that perform each such evolution, wrapped in small story beats so the 
+      evolution feels earned.
+    rationale: 'On-theme: the NPC encounter IS the challenge not faced in the wild
+      that the lore says triggers evolution. Pairs with the base-form-only roster
+      rule, which requires every line be completable solo.'
+    related_domains: []
+    related_files: []
+    acceptance:
+      - Identify all trade and trade-item evolution lines
+      - Script one NPC/event per line (or a themed facility) with story beats
+      - Wire the evolution trigger; pair with the evolution-method data edits
+    out_of_scope: []
+    origin: project/docs/planned-features.md section 8
+    shipped:
+    changes: []
+  - id: loaner-sandbox-teams
+    title: Standalone loaner/sandbox drill teams
+    status: deferred
+    priority: backlog
+    status_note: ''
+    description: Standalone loaner/sandbox drill teams outside the gym arc.
+    rationale: ''
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: project/docs/planned-features.md - Deferred
+    shipped:
+    changes: []
+  - id: mid-battle-dialogue
+    title: Mid-battle dialogue / live callouts
+    status: deferred
+    priority: backlog
+    status_note: DROPPED - feedback is post-battle only, no mid-battle 
+      injection.
+    description: Live in-battle coaching callouts. Dropped in favour of 
+      post-battle-only diagnostics.
+    rationale: ''
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: project/docs/planned-features.md - Deferred
+    shipped:
+    changes: []
+  - id: team-preview
+    title: Bring 4 of 6 / team preview
+    status: deferred
+    priority: backlog
+    status_note: DROPPED - full-team format throughout.
+    description: VGC-style bring-4-of-6 with team preview. Dropped; the hack 
+      uses the full-team format throughout.
+    rationale: ''
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: project/docs/planned-features.md - Deferred
+    shipped:
+    changes: []

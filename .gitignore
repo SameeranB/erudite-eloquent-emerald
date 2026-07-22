@@ -74,3 +74,4 @@ project/tools/**/.venv/
 project/tools/**/__pycache__/
 project/tools/**/.pytest_cache/
 project/tools/**/*.egg-info/
+**/.ii/sessions/

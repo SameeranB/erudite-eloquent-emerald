@@ -1,0 +1,162 @@
+schema_version: 1
+last_updated: '2026-07-22T07:08:41.638912+00:00'
+last_commit: c875da5
+changes: []
+notes: ''
+kind: current_state
+summary: "PLATFORM MIGRATED 2026-07-22: the project moved off BDSP/Luminescent (Switch,
+  ExLaunch binary injection) onto rh-hideout/pokeemerald-expansion (Gen 3 GBA decomp),
+  pinned to tag expansion/1.16.2 (ad0fd4d17f). This repo IS the live platform: the
+  decomp sits at the repository root, project-authored material is namespaced under
+  project/. Remote origin=SameeranB/erudite-eloquent-emerald (fork), upstream=rh-hideout/pokeemerald-expansion
+  for rebases. Two forces drove the switch: BDSP's binary text ceiling blocked the
+  story/dialogue rewrite the product depends on, and Nintendo's 2026-02-12 mass-DMCA
+  of ~13 Switch emulators left no maintained way to run/test BDSP on macOS. The new
+  base builds natively on Apple Silicon (no Rosetta, no Wine) and ships the Gen 9
+  roster plus modern competitive mechanics (Terastal incl. Stellar, unified under
+  gGimmicksInfo with per-trainer teraType) out of the box. ALL BDSP-ERA IMPLEMENTATION
+  IS ARCHIVED, NOT LIVE: the prior tree is preserved at tag bdsp-archive on the erudite-diamond-eloquent-pearl
+  repo, and the ExLaunch mod source remains in the private repo SameeranB/erudite-eloquent-mod.
+  What survives the move is DESIGN, not code - the telemetry event schema, the battle-UI
+  command flow, and the Team Builder spec, carried into project/docs/reference/, plus
+  the host-side telemetry validator and JSON schemas at project/tools/telemetry_analyzer/.
+  Phase 1's post-battle diagnostic evaluator was fully working on BDSP and must now
+  be reimplemented natively in C against the decomp. Nothing has been built on the
+  new base yet and the build has never been run: Milestone 1 is a clean toolchain-verified
+  ROM booting in mGBA."
+active_track: "Milestone 1 - stand up the pokeemerald-expansion base on macOS Apple
+  Silicon: install the devkitARM toolchain, produce a ROM from a clean tree, and boot
+  it in mGBA. Then re-plan the native reimplementation of the post-battle diagnostic
+  evaluator (the vision centerpiece) against the decomp's C sources and its test/battle
+  harness."
+milestones:
+  - id: spike
+    title: '[ARCHIVED - BDSP] Telemetry de-risking spike (C1-C8)'
+    exit_test: A hookable battle fn exposing {move type, damage, target} is 
+      located AND hook->log->readback observed in a real doubles battle
+    status: done
+  - id: setup-a
+    title: '[ARCHIVED - BDSP] Setup A - repo, toolchain, IL2CPP extraction'
+    exit_test: main_dec + global-metadata.dat + dump.cs extracted from BD 1.3.0 
+      NSPs
+    status: done
+  - id: phase-a
+    title: '[ARCHIVED - BDSP] A - dev-loop bootstrap (walking skeleton)'
+    exit_test: A custom main.cpp log line is compiled, deployed to Ryujinx and 
+      observed live over the logger
+    status: done
+  - id: phase-b
+    title: '[ARCHIVED - BDSP] B - dev-tooling survey, on-demand Battle Tool, telemetry
+      scoping'
+    exit_test: A doubles battle can be started on demand from the dev menu and 
+      the telemetry event schema is written
+    status: done
+  - id: phase-1-bdsp
+    title: '[ARCHIVED - BDSP] Phase 1 - post-battle diagnostic evaluator'
+    exit_test: Any battle launched via the dev-menu Battle Tool produces an 
+      in-game debrief at battle end. ACHIEVED on BDSP 2026-06-05; design carried
+      forward, code archived
+    status: done
+  - id: m1-base
+    title: M1 - buildable, runnable pokeemerald-expansion base on macOS
+    exit_test: A team member on an Apple Silicon Mac clones the fork, runs the 
+      documented build, and produces a ROM that boots in mGBA and plays a battle
+      to completion, with no manual patching beyond documented steps
+    status: in-progress
+  - id: m2-telemetry
+    title: M2 - native battle telemetry + event log in the decomp
+    exit_test: A battle emits the documented event stream 
+      (project/docs/reference/telemetry-event-log.md) from C hooks in the decomp
+      battle engine, readable off-ROM and passing the host validator
+    status: planned
+  - id: m3-evaluator
+    title: M3 - post-battle diagnostic evaluator reimplemented natively 
+      (centerpiece)
+    exit_test: Any battle produces an in-game post-battle debrief rendering 
+      COVERAGE / POSITIONING / ENVIRONMENT verdicts, in a player-facing window, 
+      built on the native telemetry stream
+    status: planned
+  - id: m4-ruleset
+    title: M4 - external competitive ruleset imported and enforced
+    exit_test: A committed ROM-native tier/legality table generated from a 
+      pinned @pkmn/dex snapshot gates team legality in-game
+    status: planned
+  - id: m5-team-builder
+    title: M5 - Team Builder key item
+    exit_test: A key item opens a build-and-evaluate tool sharing one 
+      team-analysis engine with the post-battle evaluator
+    status: planned
+  - id: m6-content
+    title: M6 - education/story layer, town by town
+    exit_test: 8 gyms + E4 playable, each gym teaching one competitive concept, 
+      with route trainers gated behind a technical question
+    status: planned
+what_works:
+  - 'Repository migrated and pushed (2026-07-22, commit c875da5): decomp at root pinned
+    to expansion/1.16.2 (ad0fd4d17f), origin=SameeranB/erudite-eloquent-emerald, upstream=rh-hideout/pokeemerald-expansion
+    wired for rebases, project-authored material namespaced under project/ so upstream
+    merges stay clean'
+  - 'Design assets carried across the platform switch and reusable as-is: project/docs/reference/telemetry-event-log.md
+    (9-event JSONL schema + identity model), battle-ui.md (action->move->target->submit
+    command flow), team-builder-design.md (per-mon synergy + team coverage/role/risk
+    spec)'
+  - 'Host-side Tier-1 test harness preserved at project/tools/telemetry_analyzer/:
+    JSONL validator, 9 JSON schemas, 32 pytest. Base-agnostic in structure; schemas
+    were shaped against BDSP output and need re-aligning to whatever the decomp emits'
+  - 'Base capability confirmed by research, not yet exercised: expansion 1.16.2 ships
+    the Gen 9 roster and modern competitive mechanics, with all gimmicks unified under
+    gGimmicksInfo (Mega, Primal, Z, Dynamax, Terastal incl. Stellar) and per-trainer
+    teraType; mechanics are gen-configurable via include/config/battle.h'
+  - 'Inherited from upstream and directly useful: test/battle/ is an automated battle-test
+    framework, a ready-made harness for validating the diagnostic evaluator without
+    manual play; src/data/trainers.party accepts Showdown team syntax, which the ruleset
+    work can author against directly'
+  - 'Prior platform fully preserved and recoverable: BDSP tree at tag bdsp-archive
+    on erudite-diamond-eloquent-pearl; ExLaunch mod source in the private repo SameeranB/erudite-eloquent-mod;
+    Switch decryption keys moved out of the repo to ~/Downloads/bdsp-switch-keys-archive/'
+in_progress:
+  - 'M1 base bootstrap: the toolchain has never been installed and the build has never
+    been run on this tree. Needs devkitARM (dkp-pacman -S gba-dev) plus brew install
+    gnu-sed coreutils libpng - BSD sed is the classic macOS build failure in pret
+    decomps'
+  - 'Project-state re-baselining onto the decomp (this pass). Planned-features and
+    tech-debt entries below are still largely BDSP-era and are being triaged: platform-specific
+    items retired, design-level items retargeted'
+not_built:
+  - Everything. No mod code exists on the new base - the tree is pristine 
+    upstream 1.16.2 plus project/ docs and host tooling
+  - Native battle telemetry / event log in decomp C (design exists, 
+    implementation does not)
+  - Post-battle diagnostic evaluator on the new base - the vision centerpiece, 
+    working on BDSP and now needing full native reimplementation
+  - 'Ruleset importer: pinned @pkmn/dex snapshot -> committed ROM-native tier/legality
+    table filtered to implemented content, plus manual override layer'
+  - In-game team-legality / ruleset enforcement layer (not provided by the 
+    expansion; building blocks that do exist are caps.h, species_enabled.h, 
+    Sleep Clause)
+  - Team Builder key item
+  - 'Education/story layer: gym curriculum, E4 final exam, route-trainer question
+    gating, rewritten NPC dialogue'
+  - Base-form-only wild encounter tables and trade-evo replacement NPCs (design 
+    carried from BDSP-era planning; must be re-scoped against decomp data 
+    formats)
+blockers:
+  - No hard blockers. M1 is unstarted rather than blocked - the toolchain 
+    install is documented upstream in INSTALL.md and the base is known to build 
+    natively on Apple Silicon
+  - 'Unverified assumption gating M1: that the documented macOS build completes clean
+    on this machine. Until a ROM boots in mGBA, the whole migration rationale is unconfirmed
+    in practice'
+  - "Config drift to fix: .ii/config/constitution.yaml still carries the old project
+    name, commit_id 0c3cf3e, and a telemetry-analyzer subproject root of tools/telemetry_analyzer
+    - which now points at the decomp's own build tools rather than project/tools/telemetry_analyzer.
+    .ii/graph.db still indexes the deleted BDSP tree and needs a rescan"
+  - 'Doc-location clash to resolve: ii docs writes current-state.yaml / planned-features.yaml
+    / tech-debt.yaml into the root docs/ directory, which upstream owns as an mdbook
+    (book.toml, SUMMARY.md, tutorials/). No filename collisions today, but these files
+    widen the upstream rebase surface'
+headline_goal:
+  date: '2026-07-22'
+  text: Clone the fork on an Apple Silicon Mac, run the documented build, and 
+    boot the resulting ROM in mGBA - proving the platform switch was real. 
+    Migration structurally complete; build unverified.

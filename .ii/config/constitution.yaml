@@ -1,13 +1,13 @@
 timestamp: '2026-07-22T06:17:35Z'
-commit_id: 0c3cf3e
+commit_id: c875da5
 schema_version: 2
-name: erudite-diamond-eloquent-pearl
+name: erudite-eloquent-emerald
 purpose: ''
 host: claude
 subprojects:
 - name: telemetry-analyzer
   id: telemetry-analyzer
-  root: tools/telemetry_analyzer
+  root: project/tools/telemetry_analyzer
   languages:
   - python
   frameworks: []
