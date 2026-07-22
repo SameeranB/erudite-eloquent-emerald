@@ -1,6 +1,6 @@
 schema_version: 1
-last_updated: '2026-07-22T07:16:52.553275+00:00'
-last_commit: c875da5
+last_updated: '2026-07-22T09:30:22.702613+00:00'
+last_commit: b668f52
 changes: []
 notes: ''
 kind: planned_features
@@ -416,5 +416,45 @@ features:
     acceptance: []
     out_of_scope: []
     origin: project/docs/planned-features.md - Deferred
+    shipped:
+    changes: []
+  - id: dev-env-setup
+    title: Dev environment + play-test loop (macOS Apple Silicon)
+    status: shipped
+    priority: P0
+    status_note: 'Verified end-to-end 2026-07-22: clean build, ROM boots in mGBA,
+      quickstart SELECT works, Xbox Series pad works over Bluetooth via the .app-bundle
+      launch fix. make play is the loop.'
+    description: 'Cold build verified 2026-07-22 on macOS 26.3.1 Apple Silicon: devkitARM
+      16.1.0 native arm64, no base ROM needed, pokeemerald.gba produced, ~40s warm
+      rebuild. Setup doc at project/docs/reference/dev-environment.md. Remaining:
+      hand-confirm mGBA boot, get make check green, add a convenience build+run script,
+      settle savestate/quickstart play-test conventions.'
+    rationale: 'Milestone 1 exit criterion: toolchain-verified ROM booting in mGBA,
+      plus a repeatable edit->build->play loop so gameplay changes can be hand-tested
+      as they are made.'
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: ''
+    shipped:
+    changes: []
+  - id: test-harness-baseline
+    title: Green baseline for battle test harness (make check)
+    status: planned
+    priority: P0
+    status_note: ''
+    description: Run make check to completion, record pass/fail counts as the 
+      baseline, and document how to run filtered tests (make check TESTS="X") 
+      and watch one in mGBA.
+    rationale: make check is the only real health signal - rom.sha1 is a 
+      vanilla-only matching-build hash. Need a known-green baseline before 
+      native evaluator work so regressions are attributable.
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: ''
     shipped:
     changes: []

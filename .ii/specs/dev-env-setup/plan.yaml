@@ -1,0 +1,76 @@
+feature: Dev environment + play-test loop (macOS Apple Silicon)
+goal: >
+  The maintainer must be able to make a gameplay change and see it running in an
+  emulator within a couple of minutes, on this machine, without ceremony. Today the
+  toolchain exists and a full ROM has been produced, but nobody has booted it, no
+  test baseline is recorded, and the how-to lives only in a research report. This
+  feature turns a one-off successful build into a documented, repeatable, low-friction
+  edit-build-play loop, and thereby closes Milestone 1's exit criterion (toolchain-verified
+  ROM booting in mGBA).
+requirements:
+  - Setup instructions for macOS Apple Silicon exist in the repo, cover prerequisites,
+    env vars, build command, run command, verification, and known pitfalls, and are
+    accurate against what was actually run on this machine.
+  - The ROM produced by a clean build is confirmed by hand to boot in mGBA and reach
+    gameplay.
+  - A single convenience entry point builds and launches the ROM in mGBA, so the loop
+    is one command rather than a remembered sequence.
+  - The play-test loop is documented in terms of the accelerators the tree already
+    provides - Quickstart (SELECT on title screen) and mGBA savestates - including
+    when savestates stop being reusable.
+  - The battle test harness has a recorded green (or known-failing) baseline so later
+    regressions are attributable.
+  - Docs state which health signals are real - make check - and which are not - rom.sha1,
+    which is a vanilla matching-build hash that will never match this fork.
+  - Build artifacts and generated assets stay out of version control.
+acceptance:
+  - A person following the doc on a fresh Apple Silicon Mac reaches a booted ROM
+    without consulting anything outside the repo.
+  - From an edited C source, one command produces an updated ROM running in mGBA in
+    well under two minutes.
+  - make check has been run to completion and its result is recorded in project docs.
+  - git status is clean after a full build.
+decisions:
+  - q: Which emulator is the play-test target?
+    a: mGBA (Homebrew, 0.10.5, native Apple Silicon). Already installed and used by
+      the test harness, so no second emulator to maintain.
+  - q: Does the project need a legally-obtained base ROM?
+    a: No. The modern arm-none-eabi build path needs no baserom; there is no baserom
+      reference in the Makefile.
+  - q: Is rom.sha1 the build health check?
+    a: No. It is the vanilla pokeemerald matching hash for make compare and will never
+      match this fork. make check is the real signal.
+  - q: agbcc or modern toolchain?
+    a: Modern only. make agbcc is deliberately disabled in this tree.
+  - q: Where does the convenience build-and-run entry point live?
+    a: Both. The logic lives in project/tools/play.sh (project-namespaced, no rebase
+      risk); a single one-line `play:` target in the upstream Makefile delegates to it,
+      so `make play` works while the rebase surface stays one line.
+  - q: If make check has failing tests out of the box, block or proceed?
+    a: Record the failing set as the accepted baseline and proceed. Play-testing is
+      not gated on upstream test health.
+  - q: Are build artifacts gitignored?
+    a: Yes - verified, git status is clean after a full build. No work needed.
+  - q: Which platform does the doc target?
+    a: macOS Apple Silicon only. That is the maintainer's machine and the reason for
+      the platform migration; other hosts are out of scope.
+related_domains:
+  - build-toolchain
+  - test-harness
+  - project-docs
+constraints:
+  - Must work on Apple Silicon natively - no Rosetta, no Wine. That constraint drove
+    the platform migration and is non-negotiable.
+  - Must not require a base ROM or any copyrighted asset.
+  - Cold builds are expensive (~17 min) and dominated by asset tooling; the loop must
+    lean on incremental builds and never suggest make clean casually.
+  - Do not fork upstream build files unnecessarily - the tree is rebased onto
+    rh-hideout/pokeemerald-expansion and gratuitous Makefile edits create rebase pain.
+out_of_scope:
+  - Linux and Windows setup instructions.
+  - CI changes.
+  - Any gameplay, content, or evaluator implementation work.
+  - Debugger/GDB workflow beyond noting that make debug plus mgba -g exists.
+open_questions:
+  - Does make check currently pass on this tree? Unknown until run - but per the
+    decision below, failures are recorded rather than investigated.

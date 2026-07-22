@@ -268,8 +268,8 @@ MAKEFLAGS += --no-print-directory
 # Delete files that weren't built properly
 .DELETE_ON_ERROR:
 
-RULES_NO_SCAN += libagbsyscall clean clean-assets tidy tidymodern tidycheck tidyrelease generated clean-generated clean-teachables clean-teachables_intermediates
-.PHONY: all rom agbcc modern compare check debug release
+RULES_NO_SCAN += play libagbsyscall clean clean-assets tidy tidymodern tidycheck tidyrelease generated clean-generated clean-teachables clean-teachables_intermediates
+.PHONY: all rom agbcc modern compare check debug release play
 .PHONY: $(RULES_NO_SCAN)
 
 infoshell = $(foreach line, $(shell $1 | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))
@@ -341,6 +341,10 @@ agbcc:
 	@echo "'make agbcc' is deprecated as of pokeemerald-expansion 1.9 and will be removed in 1.10."
 	@echo "Search for 'agbcc: all' in Makefile to reenable agbcc."
 	@exit 1
+
+# Build the ROM and launch it in mGBA. See project/docs/reference/dev-environment.md.
+play:
+	@./project/tools/play.sh
 
 LD_SCRIPT_TEST := ld_script_test.ld
 

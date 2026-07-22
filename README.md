@@ -30,6 +30,8 @@ Please consider [crediting all contributors](CREDITS.md) involved in the project
 
 # [Getting Started](INSTALL.md)
 
+> **This fork:** for the macOS Apple Silicon setup, build, and play-test loop actually used here, see [project/docs/reference/dev-environment.md](project/docs/reference/dev-environment.md). Short version: `make play` builds the ROM and launches it in mGBA.
+
 ❗❗ **Important**: Do not use GitHub's "Download Zip" option as it will not include commit history. This is necessary if you want to update or merge other feature branches.
 
 If you're new to git and GitHub, [Team Aqua's Asset Repo](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/) has a [guide to forking and cloning the repository](https://github.com/Pawkkie/Team-Aquas-Asset-Repo/wiki/The-Basics-of-GitHub). Then you can follow one of the following guides:
