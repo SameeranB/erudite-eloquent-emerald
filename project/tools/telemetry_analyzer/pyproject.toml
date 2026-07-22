@@ -1,0 +1,31 @@
+[project]
+name = "telemetry-analyzer-tests"
+version = "0"
+description = "Host-side tests + JSONL log validator for the battle telemetry pipeline. The analyzer (analyze.py) itself stays stdlib-only; only the TEST tooling has deps."
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.25"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# ---------------------------------------------------------------------------
+# HOW TO RUN (host-side, no emulator)
+#
+#   cd tools/telemetry_analyzer
+#   python3 -m venv .venv && . .venv/bin/activate
+#   pip install -e '.[dev]'          # pytest + jsonschema (dev-only)
+#   python -m pytest                  # run the suite (python -m => sys.path has CWD)
+#
+# Validate a real capture with the standalone CLI:
+#   python validate_log.py tests/fixtures/logs/socket_real.log          # report-only, exit 0
+#   python validate_log.py ../../build/Luminescent_ExLaunch/socket.log  # the live log
+#   python validate_log.py <log> --strict   # exit 1 if ANY issue (CI / Tier-2 gate)
+#   python validate_log.py <log> --json     # machine-readable report
+#   cat socket.log | python validate_log.py -
+#
+# analyze.py is unchanged and stdlib-only; validate_log.py imports it and reuses
+# its strict parser (iter_events / _no_dup_pairs_hook / drops) for the dup-key
+# (parse-layer) check, then JSON-Schema-validates each event (schema layer).
+# ---------------------------------------------------------------------------

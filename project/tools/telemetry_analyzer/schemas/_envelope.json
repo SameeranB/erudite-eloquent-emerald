@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry/_envelope.json",
+  "title": "Telemetry event envelope (shared)",
+  "description": "Fields present on EVERY telemetry line, per docs/codebase_docs/telemetry-event-log.md. Per-event schemas $ref this and add their own required fields. additionalProperties is OPEN (true) for now.",
+  "type": "object",
+  "required": ["ev", "seq", "t"],
+  "additionalProperties": true,
+  "properties": {
+    "ev": {
+      "type": "string",
+      "enum": ["START", "DMG", "HPSET", "TURN", "SWITCH", "MOVE", "FAINT", "WEATHER", "TERRAIN", "LEAD", "END"]
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Monotonic sequence index within/across turns."
+    },
+    "t": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Turn number; null for pre-battle events (START/LEAD)."
+    }
+  },
+  "$defs": {
+    "side": {
+      "type": "string",
+      "enum": ["P", "O"],
+      "description": "P = player, O = opponent."
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Stable party slot 0-5."
+    },
+    "pos": {
+      "description": "On-field battle position 0-3 in doubles; 5/NULL is the known junk sentinel for benched mons.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "monref": {
+      "type": "object",
+      "description": "A mon reference {side,slot,pos?,dex?,name?,types?,pokeID?}.",
+      "additionalProperties": true,
+      "required": ["side", "slot"],
+      "properties": {
+        "side": {"$ref": "#/$defs/side"},
+        "slot": {"$ref": "#/$defs/slot"},
+        "pos": {"$ref": "#/$defs/pos"},
+        "dex": {"type": "integer", "minimum": 0},
+        "pokeID": {"type": "integer"},
+        "name": {"type": "string"},
+        "types": {"$ref": "#/$defs/typelist"}
+      }
+    },
+    "typelist": {
+      "type": "array",
+      "description": "1-2 type names. Single-type mons emit duplicate pairs e.g. [Fire,Fire].",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {"type": "string"}
+    },
+    "movenode": {
+      "type": "object",
+      "description": "A move descriptor {id,name,type,cat}.",
+      "additionalProperties": true,
+      "required": ["id", "name", "type", "cat"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 0},
+        "name": {"type": "string"},
+        "type": {"type": "string"},
+        "cat": {"type": "string", "enum": ["PHYS", "SPEC", "STATUS"]}
+      }
+    },
+    "envnode": {
+      "type": "object",
+      "description": "A TURN weather/terrain node {id,left}.",
+      "additionalProperties": true,
+      "required": ["id", "left"],
+      "properties": {
+        "id": {"type": "string"},
+        "left": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

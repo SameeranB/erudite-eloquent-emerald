@@ -1,0 +1,493 @@
+Using selector: KqueueSelector
+Serving on 0.0.0.0:3080
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddf2728
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+No save exists.
+Custom save data version mismatch! Expected 3, got 0; performing migration.
+Migrating from Vanilla to Re:Lease...
+Error when parsing Color Set data!
+Migration from Vanilla to Re:Lease done!
+Custom save data version mismatch! Expected 3, got 1; performing migration.
+Migrating from Re:Lease to Future...
+Migration from Re:Lease to Future done!
+Custom save data version mismatch! Expected 3, got 2; performing migration.
+CustomSaveData Loaded.
+Client sent an empty message, assuming disconnect.
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddf2728
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+No save exists.
+Custom save data version mismatch! Expected 3, got 0; performing migration.
+Migrating from Vanilla to Re:Lease...
+Error when parsing Color Set data!
+Migration from Vanilla to Re:Lease done!
+Custom save data version mismatch! Expected 3, got 1; performing migration.
+Migrating from Re:Lease to Future...
+Migration from Re:Lease to Future done!
+Custom save data version mismatch! Expected 3, got 2; performing migration.
+CustomSaveData Loaded.
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddf2728
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+No save exists.
+Custom save data version mismatch! Expected 3, got 0; performing migration.
+Migrating from Vanilla to Re:Lease...
+Error when parsing Color Set data!
+Migration from Vanilla to Re:Lease done!
+Custom save data version mismatch! Expected 3, got 1; performing migration.
+Migrating from Re:Lease to Future...
+Migration from Re:Lease to Future done!
+Custom save data version mismatch! Expected 3, got 2; performing migration.
+CustomSaveData Loaded.
+Initializing Vertex Buffer to Size: 21040
+Initializing Index Buffer to Size: 3516
+[WriteCustomSaveData] Converting custom data...
+[WriteCustomSaveData] Custom data converted successfully.
+Successfully wrote file to: SaveData:/SaveData.bin!
+Successfully wrote file to: SaveData:/Backup.bin!
+[WriteCustomSaveData] Converting custom data...
+[WriteCustomSaveData] Custom data converted successfully.
+Removing Previous File.
+Successfully wrote file to: SaveData:/SaveData.bin!
+Removing Previous File.
+Successfully wrote file to: SaveData:/Backup.bin!
+[WriteCustomSaveData] Converting custom data...
+[WriteCustomSaveData] Custom data converted successfully.
+Removing Previous File.
+Successfully wrote file to: SaveData:/SaveData.bin!
+Removing Previous File.
+Successfully wrote file to: SaveData:/Backup.bin!
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddf48d8
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+[SaveSystem$$Load] JSON save data loaded.
+[LoadCustomSaveData] Loading custom data...
+[LoadCustomSaveData] Custom data loaded successfully.
+CustomSaveData Loaded.
+Initializing Vertex Buffer to Size: 22040
+Initializing Index Buffer to Size: 3690
+Resizing Vertex Buffer to Size: 46320
+Resizing Index Buffer to Size: 7524
+[BattleTool] Start Doubles Battle: enemy1=1 Lv5, enemy2=4 Lv5 -- launching
+Client sent an empty message, assuming disconnect.
+Client sent an empty message, assuming disconnect.
+Client sent an empty message, assuming disconnect.
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddf4938
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+[SaveSystem$$Load] JSON save data loaded.
+[LoadCustomSaveData] Loading custom data...
+[LoadCustomSaveData] Custom data loaded successfully.
+CustomSaveData Loaded.
+Initializing Vertex Buffer to Size: 22040
+Initializing Index Buffer to Size: 3690
+Resizing Vertex Buffer to Size: 46400
+Resizing Index Buffer to Size: 7488
+[BattleTool] Gave player 4 party members
+[BattleTool] Start Doubles Battle: enemy1=1 Lv5, enemy2=4 Lv5 -- launching
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+[telemetry] coverage DMG hook installed @ 0x21ADDC0
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddf5ba8
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+[SaveSystem$$Load] JSON save data loaded.
+[LoadCustomSaveData] Loading custom data...
+[LoadCustomSaveData] Custom data loaded successfully.
+CustomSaveData Loaded.
+Initializing Vertex Buffer to Size: 22040
+Initializing Index Buffer to Size: 3690
+Resizing Vertex Buffer to Size: 46400
+Resizing Index Buffer to Size: 7488
+Resizing Vertex Buffer to Size: 54320
+Resizing Index Buffer to Size: 9060
+[BattleTool] Gave player 4 party members
+[BattleTool] Start Doubles Battle: enemy1=1 Lv5, enemy2=4 Lv5 -- launching
+{"ev":"DMG","seq":0,"t":null,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"eff":2.00,"dmg":2,"crit":false,"spreadHit":false,"hp":{"before":117,"after":115,"max":117},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":1,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":115,"after":114,"max":117},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":2,"t":null,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"eff":2.00,"dmg":2,"crit":false,"spreadHit":false,"hp":{"before":99,"after":97,"max":117},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":3,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":88,"after":87,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":4,"t":null,"atk":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"def":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"eff":0.50,"dmg":96,"crit":false,"spreadHit":false,"hp":{"before":19,"after":0,"max":19},"ko":true,"targetDmgRatio":4096}
+{"ev":"DMG","seq":5,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":2,"crit":true,"spreadHit":false,"hp":{"before":87,"after":85,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":6,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":57,"name":"Surf","type":"Water","cat":"SPEC"},"eff":0.50,"dmg":1,"crit":false,"spreadHit":true,"hp":{"before":97,"after":96,"max":117},"ko":false,"targetDmgRatio":3072}
+{"ev":"DMG","seq":7,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":57,"name":"Surf","type":"Water","cat":"SPEC"},"eff":2.00,"dmg":2,"crit":false,"spreadHit":true,"hp":{"before":85,"after":83,"max":107},"ko":false,"targetDmgRatio":3072}
+{"ev":"DMG","seq":8,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":57,"name":"Surf","type":"Water","cat":"SPEC"},"eff":0.50,"dmg":1,"crit":false,"spreadHit":true,"hp":{"before":96,"after":95,"max":117},"ko":false,"targetDmgRatio":3072}
+{"ev":"DMG","seq":9,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":57,"name":"Surf","type":"Water","cat":"SPEC"},"eff":2.00,"dmg":2,"crit":false,"spreadHit":true,"hp":{"before":83,"after":81,"max":107},"ko":false,"targetDmgRatio":3072}
+{"ev":"DMG","seq":10,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":2,"crit":true,"spreadHit":false,"hp":{"before":81,"after":79,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":11,"t":null,"atk":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"def":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"eff":2.00,"dmg":252,"crit":false,"spreadHit":false,"hp":{"before":20,"after":0,"max":20},"ko":true,"targetDmgRatio":4096}
+{"ev":"DMG","seq":12,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":396,"types":["Normal","Flying"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":95,"after":94,"max":117},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":13,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":396,"types":["Normal","Flying"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":94,"after":93,"max":117},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":14,"t":null,"atk":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"def":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":396,"types":["Normal","Flying"]},"move":{"id":22,"name":"Vine Whip","type":"Grass","cat":"PHYS"},"eff":0.50,"dmg":58,"crit":false,"spreadHit":false,"hp":{"before":14,"after":0,"max":14},"ko":true,"targetDmgRatio":4096}
+[WriteCustomSaveData] Converting custom data...
+[WriteCustomSaveData] Custom data converted successfully.
+Removing Previous File.
+Successfully wrote file to: SaveData:/SaveData.bin!
+{"ev":"DMG","seq":15,"t":null,"atk":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"def":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":399,"types":["Normal","Normal"]},"move":{"id":22,"name":"Vine Whip","type":"Grass","cat":"PHYS"},"eff":1.00,"dmg":207,"crit":false,"spreadHit":false,"hp":{"before":16,"after":0,"max":16},"ko":true,"targetDmgRatio":4096}
+[WriteCustomSaveData] Converting custom data...
+[WriteCustomSaveData] Custom data converted successfully.
+Removing Previous File.
+Successfully wrote file to: SaveData:/SaveData.bin!
+Removing Previous File.
+Successfully wrote file to: SaveData:/Backup.bin!
+[WriteCustomSaveData] Converting custom data...
+[WriteCustomSaveData] Custom data converted successfully.
+Removing Previous File.
+Successfully wrote file to: SaveData:/SaveData.bin!
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+[telemetry] coverage DMG hook installed @ 0x21ADDC0
+[telemetry] HPSET putSimpleHp hook installed @ 0x21CC490
+[telemetry] START BTL_SERVER.Startup hook installed @ 0x1FE4AC0
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddf8418
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+[SaveSystem$$Load] JSON save data loaded.
+[LoadCustomSaveData] Loading custom data...
+[LoadCustomSaveData] Custom data loaded successfully.
+CustomSaveData Loaded.
+Initializing Vertex Buffer to Size: 22040
+Initializing Index Buffer to Size: 3690
+Resizing Vertex Buffer to Size: 46400
+Resizing Index Buffer to Size: 7488
+[BattleTool] Start Doubles Battle: enemy1=1 Lv51, enemy2=4 Lv52 -- launching
+[BattleTool] Start Doubles Battle: enemy1=1 Lv51, enemy2=4 Lv52 -- launching
+{"ev":"START","seq":0,"t":null,"rule":"DOUBLE","weather":"NONE","terrain":"NONE","teams":{"P":[{"slot":0,"dex":1,"name":"Bulbasaur","types":["Grass","Poison"],"abil":"Overgrow","abilId":65,"item":"-ITEM ZERO-","itemId":0,"lv":50,"stats":{"hp":117,"atk":55,"def":62,"spa":86,"spd":85,"spe":50},"moves":[{"id":22,"name":"Vine Whip","type":"Grass","cat":"PHYS"},{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"}]},{"slot":1,"dex":4,"name":"Charmander","types":["Fire","Fire"],"abil":"Blaze","abilId":66,"item":"-ITEM ZERO-","itemId":0,"lv":50,"stats":{"hp":107,"atk":60,"def":55,"spa":72,"spd":59,"spe":72},"moves":[{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},{"id":98,"name":"Quick Attack","type":"Normal","cat":"PHYS"},{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"}]},{"slot":2,"dex":7,"name":"Squirtle","types":["Water","Water"],"abil":"Torrent","abilId":67,"item":"-ITEM ZERO-","itemId":0,"lv":50,"stats":{"hp":115,"atk":62,"def":85,"spa":70,"spd":82,"spe":57},"moves":[{"id":55,"name":"Water Gun","type":"Water","cat":"SPEC"},{"id":145,"name":"Bubble","type":"Water","cat":"SPEC"},{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"}]},{"slot":3,"dex":25,"name":"Pikachu","types":["Electric","Electric"],"abil":"Static","abilId":9,"item":"-ITEM ZERO-","itemId":0,"lv":50,"stats":{"hp":101,"atk":71,"def":48,"spa":60,"spd":63,"spe":110},"moves":[{"id":84,"name":"Thunder Shock","type":"Electric","cat":"SPEC"},{"id":98,"name":"Quick Attack","type":"Normal","cat":"PHYS"},{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"}]},{"slot":4,"dex":390,"name":"Chimchar","types":["Fire","Fire"],"abil":"Blaze","abilId":66,"item":"-ITEM ZERO-","itemId":0,"lv":5,"stats":{"hp":20,"atk":11,"def":10,"spa":12,"spd":9,"spe":11},"moves":[{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},{"id":43,"name":"Leer","type":"Normal","cat":"STATUS"}]}],"O":[{"slot":0,"dex":1,"name":"Bulbasaur","types":["Grass","Poison"],"abil":"Overgrow","abilId":65,"item":"-ITEM ZERO-","itemId":0,"lv":51,"stats":{"hp":106,"atk":67,"def":73,"spa":74,"spd":72,"spe":64},"moves":[{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},{"id":388,"name":"Worry Seed","type":"Grass","cat":"STATUS"},{"id":38,"name":"Double-Edge","type":"Normal","cat":"PHYS"},{"id":76,"name":"Solar Beam","type":"Grass","cat":"SPEC"}]},{"slot":1,"dex":4,"name":"Charmander","types":["Fire","Fire"],"abil":"Blaze","abilId":66,"item":"-ITEM ZERO-","itemId":0,"lv":52,"stats":{"hp":118,"atk":67,"def":60,"spa":70,"spd":63,"spe":85},"moves":[{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},{"id":83,"name":"Fire Spin","type":"Fire","cat":"SPEC"},{"id":517,"name":"Inferno","type":"Fire","cat":"SPEC"},{"id":394,"name":"Flare Blitz","type":"Fire","cat":"PHYS"}]}]}}
+{"ev":"DMG","seq":1,"t":null,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":394,"name":"Flare Blitz","type":"Fire","cat":"PHYS"},"eff":2.00,"dmg":152,"crit":false,"spreadHit":false,"hp":{"before":117,"after":0,"max":117},"ko":true,"targetDmgRatio":4096}
+{"ev":"DMG","seq":2,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":38,"name":"Double-Edge","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":62,"crit":false,"spreadHit":false,"hp":{"before":107,"after":45,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":3,"t":null,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":23,"crit":false,"spreadHit":false,"hp":{"before":45,"after":22,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":4,"t":null,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":38,"name":"Double-Edge","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":65,"crit":false,"spreadHit":false,"hp":{"before":22,"after":0,"max":107},"ko":true,"targetDmgRatio":4096}
+{"ev":"DMG","seq":5,"t":null,"atk":{"side":"P","pos":3,"slot":3,"pokeID":3,"dex":25,"types":["Electric","Electric"]},"def":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"move":{"id":84,"name":"Thunder Shock","type":"Electric","cat":"SPEC"},"eff":1.00,"dmg":22,"crit":false,"spreadHit":false,"hp":{"before":79,"after":57,"max":118},"ko":false,"targetDmgRatio":4096}
+{"ev":"DMG","seq":6,"t":null,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":3,"slot":3,"pokeID":3,"dex":25,"types":["Electric","Electric"]},"move":{"id":394,"name":"Flare Blitz","type":"Fire","cat":"PHYS"},"eff":1.00,"dmg":108,"crit":false,"spreadHit":false,"hp":{"before":101,"after":0,"max":101},"ko":true,"targetDmgRatio":4096}
+{"ev":"DMG","seq":7,"t":null,"atk":{"side":"P","pos":2,"slot":2,"pokeID":2,"dex":7,"types":["Water","Water"]},"def":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"move":{"id":55,"name":"Water Gun","type":"Water","cat":"SPEC"},"eff":2.00,"dmg":56,"crit":false,"spreadHit":false,"hp":{"before":24,"after":0,"max":118},"ko":true,"targetDmgRatio":4096}
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+[telemetry] coverage DMG hook installed @ 0x21ADDC0
+[telemetry] HPSET putSimpleHp hook installed @ 0x21CC490
+[telemetry] START BTL_SERVER.Startup hook installed @ 0x1FE4AC0
+[telemetry] TURN Section_TurnStart.Execute hook installed @ 0x2174FA0
+[telemetry] WEATHER Section_ChangeWeather.Execute hook installed @ 0x21AE3A0
+[telemetry] TERRAIN Section_ChangeGround.Execute hook installed @ 0x21AE0B0
+[telemetry] MOVE Section_Fight.Execute hook installed @ 0x21B89A0
+[telemetry] FAINT Section_CheckPokeDead.Execute hook installed @ 0x21AED40
+[telemetry] SWITCH ServerCommandExecutor.MemberIn hook installed @ 0x1F1DAA0 (+cause Section hooks)
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddfba58
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+[SaveSystem$$Load] JSON save data loaded.
+[LoadCustomSaveData] Loading custom data...
+[LoadCustomSaveData] Custom data loaded successfully.
+CustomSaveData Loaded.
+Initializing Vertex Buffer to Size: 22040
+Initializing Index Buffer to Size: 3690
+Resizing Vertex Buffer to Size: 46400
+Resizing Index Buffer to Size: 7488
+[BattleTool] Start Doubles Battle: enemy1=1 Lv5, enemy2=4 Lv5 -- launching
+{"ev":"START","seq":0,"t":0,"rule":"DOUBLE","weather":"NONE","terrain":"NONE","teams":{"P":[{"slot":0,"dex":1,"name":"Bulbasaur","types":["Grass","Poison"],"abil":"Overgrow","abilId":65,"item":"-ITEM ZERO-","itemId":0,"lv":50,"stats":{"hp":117,"atk":55,"def":62,"spa":86,"spd":85,"spe":50},"moves":[{"id":22,"name":"Vine Whip","type":"Grass","cat":"PHYS"},{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"}]},{"slot":1,"dex":4,"name":"Charmander","types":["Fire","Fire"],"abil":"Blaze","abilId":66,"item":"-ITEM ZERO-","itemId":0,"lv":50,"stats":{"hp":107,"atk":60,"def":55,"spa":72,"spd":59,"spe":72},"moves":[{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},{"id":98,"name":"Quick Attack","type":"Normal","cat":"PHYS"},{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"}]},{"slot":2,"dex":7,"name":"Squirtle","types":["Water","Water"],"abil":"Torrent","abilId":67,"item":"-ITEM ZERO-","itemId":0,"lv":50,"stats":{"hp":115,"atk":62,"def":85,"spa":70,"spd":82,"spe":57},"moves":[{"id":55,"name":"Water Gun","type":"Water","cat":"SPEC"},{"id":145,"name":"Bubble","type":"Water","cat":"SPEC"},{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"}]},{"slot":3,"dex":25,"name":"Pikachu","types":["Electric","Electric"],"abil":"Static","abilId":9,"item":"-ITEM ZERO-","itemId":0,"lv":50,"stats":{"hp":101,"atk":71,"def":48,"spa":60,"spd":63,"spe":110},"moves":[{"id":84,"name":"Thunder Shock","type":"Electric","cat":"SPEC"},{"id":98,"name":"Quick Attack","type":"Normal","cat":"PHYS"},{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"}]},{"slot":4,"dex":390,"name":"Chimchar","types":["Fire","Fire"],"abil":"Blaze","abilId":66,"item":"-ITEM ZERO-","itemId":0,"lv":5,"stats":{"hp":20,"atk":11,"def":10,"spa":12,"spd":9,"spe":11},"moves":[{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},{"id":43,"name":"Leer","type":"Normal","cat":"STATUS"}]}],"O":[{"slot":0,"dex":1,"name":"Bulbasaur","types":["Grass","Poison"],"abil":"Overgrow","abilId":65,"item":"-ITEM ZERO-","itemId":0,"lv":5,"stats":{"hp":20,"atk":10,"def":11,"spa":10,"spd":12,"spe":9},"moves":[{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},{"id":45,"name":"Growl","type":"Normal","cat":"STATUS"},{"id":22,"name":"Vine Whip","type":"Grass","cat":"PHYS"}]},{"slot":1,"dex":4,"name":"Charmander","types":["Fire","Fire"],"abil":"Blaze","abilId":66,"item":"-ITEM ZERO-","itemId":0,"lv":5,"stats":{"hp":20,"atk":10,"def":9,"spa":9,"spd":11,"spe":11},"moves":[{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},{"id":45,"name":"Growl","type":"Normal","cat":"STATUS"},{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"}]}]}}
+{"ev":"SWITCH","seq":1,"t":0,"in":{"side":"P","pos":0,"slot":0,"dex":1,"pokeID":0},"cause":"UNK"}
+{"ev":"SWITCH","seq":2,"t":0,"in":{"side":"P","pos":1,"slot":1,"dex":4,"pokeID":1},"cause":"UNK"}
+{"ev":"SWITCH","seq":3,"t":0,"in":{"side":"O","pos":0,"slot":0,"dex":1,"pokeID":12},"cause":"UNK"}
+{"ev":"SWITCH","seq":4,"t":0,"in":{"side":"O","pos":1,"slot":1,"dex":4,"pokeID":13},"cause":"UNK"}
+{"ev":"SWITCH","seq":5,"t":0,"in":{"side":"P","pos":0,"slot":0,"dex":1,"pokeID":0},"cause":"LEAD"}
+{"ev":"SWITCH","seq":6,"t":0,"in":{"side":"P","pos":1,"slot":1,"dex":4,"pokeID":1},"cause":"UNK"}
+{"ev":"SWITCH","seq":7,"t":0,"in":{"side":"O","pos":0,"slot":0,"dex":1,"pokeID":12},"cause":"UNK"}
+{"ev":"SWITCH","seq":8,"t":0,"in":{"side":"O","pos":1,"slot":1,"dex":4,"pokeID":13},"cause":"UNK"}
+{"ev":"TURN","seq":9,"t":1,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"1":0,"3":1}},"hp":{"P0":{"cur":117,"max":117},"P1":{"cur":107,"max":107},"P2":{"cur":115,"max":115},"P3":{"cur":101,"max":101},"P4":{"cur":20,"max":20},"O0":{"cur":20,"max":20},"O1":{"cur":20,"max":20}}}
+{"ev":"MOVE","seq":10,"t":1,"user":{"side":"P","pos":2,"slot":1,"pokeID":1},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"targets":[{"side":"O","pos":1,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770184}
+{"ev":"MOVE","seq":11,"t":1,"user":{"side":"P","pos":0,"slot":0,"pokeID":0},"move":{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":3,"slot":1,"pokeID":13}],"spread":false,"wazaTarget":0,"prio":71770162}
+{"ev":"DMG","seq":12,"t":1,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":0,"slot":0,"pokeID":0,"dex":1,"types":["Grass","Poison"]},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"eff":2.00,"dmg":2,"crit":false,"spreadHit":false,"hp":{"before":117,"after":115,"max":117},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":13,"t":1,"user":{"side":"O","pos":3,"slot":1,"pokeID":13},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"targets":[{"side":"P","pos":0,"slot":0,"pokeID":0}],"spread":false,"wazaTarget":0,"prio":71770123}
+{"ev":"DMG","seq":14,"t":1,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":107,"after":106,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":15,"t":1,"user":{"side":"O","pos":1,"slot":0,"pokeID":12},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"targets":[{"side":"P","pos":2,"slot":1,"pokeID":1}],"spread":false,"wazaTarget":0,"prio":71770121}
+{"ev":"TURN","seq":16,"t":2,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"1":0,"3":1}},"hp":{"P0":{"cur":115,"max":117},"P1":{"cur":106,"max":107},"P2":{"cur":115,"max":115},"P3":{"cur":101,"max":101},"P4":{"cur":20,"max":20},"O0":{"cur":20,"max":20},"O1":{"cur":20,"max":20}}}
+{"ev":"MOVE","seq":17,"t":2,"user":{"side":"P","pos":2,"slot":1,"pokeID":1},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"targets":[{"side":"O","pos":1,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770184}
+{"ev":"MOVE","seq":18,"t":2,"user":{"side":"P","pos":0,"slot":0,"pokeID":0},"move":{"id":33,"name":"Tackle","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":3,"slot":1,"pokeID":13}],"spread":false,"wazaTarget":0,"prio":71770162}
+{"ev":"DMG","seq":19,"t":2,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":86,"after":85,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":20,"t":2,"user":{"side":"O","pos":3,"slot":1,"pokeID":13},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"targets":[{"side":"P","pos":2,"slot":1,"pokeID":1}],"spread":false,"wazaTarget":0,"prio":71770123}
+{"ev":"DMG","seq":21,"t":2,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":85,"after":84,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":22,"t":2,"user":{"side":"O","pos":1,"slot":0,"pokeID":12},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"targets":[{"side":"P","pos":2,"slot":1,"pokeID":1}],"spread":false,"wazaTarget":0,"prio":71770121}
+{"ev":"TURN","seq":23,"t":3,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"1":0,"3":1}},"hp":{"P0":{"cur":115,"max":117},"P1":{"cur":84,"max":107},"P2":{"cur":115,"max":115},"P3":{"cur":101,"max":101},"P4":{"cur":20,"max":20},"O0":{"cur":20,"max":20},"O1":{"cur":20,"max":20}}}
+{"ev":"SWITCH","seq":24,"t":3,"in":{"side":"P","pos":0,"slot":4,"dex":1,"pokeID":0},"cause":"MANUAL_OR_PIVOT"}
+{"ev":"MOVE","seq":25,"t":3,"user":{"side":"P","pos":2,"slot":1,"pokeID":1},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"targets":[{"side":"O","pos":1,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770184}
+{"ev":"DMG","seq":26,"t":3,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":64,"after":63,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":27,"t":3,"user":{"side":"O","pos":3,"slot":1,"pokeID":13},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"targets":[{"side":"P","pos":2,"slot":1,"pokeID":1}],"spread":false,"wazaTarget":0,"prio":71770123}
+{"ev":"DMG","seq":28,"t":3,"atk":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":63,"after":62,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":29,"t":3,"user":{"side":"O","pos":1,"slot":0,"pokeID":12},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"targets":[{"side":"P","pos":2,"slot":1,"pokeID":1}],"spread":false,"wazaTarget":0,"prio":71770121}
+{"ev":"SWITCH","seq":30,"t":3,"in":{"side":"P","pos":0,"slot":4,"dex":1,"pokeID":0},"cause":"UNK"}
+{"ev":"TURN","seq":31,"t":4,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"1":0,"3":1}},"hp":{"P0":{"cur":20,"max":20},"P1":{"cur":62,"max":107},"P2":{"cur":115,"max":115},"P3":{"cur":101,"max":101},"P4":{"cur":115,"max":117},"O0":{"cur":20,"max":20},"O1":{"cur":20,"max":20}}}
+{"ev":"DMG","seq":32,"t":4,"atk":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"def":{"side":"O","pos":0,"slot":0,"pokeID":12,"dex":1,"types":["Grass","Poison"]},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"eff":2.00,"dmg":306,"crit":false,"spreadHit":false,"hp":{"before":20,"after":0,"max":20},"ko":true,"targetDmgRatio":4096}
+{"ev":"FAINT","seq":33,"t":4,"mon":{"side":"O","pos":5,"slot":0,"pokeID":12,"dex":1},"cause":"MOVE","causeId":3,"by":{"side":"P","slot":1,"pokeID":1}}
+{"ev":"MOVE","seq":34,"t":4,"user":{"side":"P","pos":2,"slot":1,"pokeID":1},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770184}
+{"ev":"DMG","seq":35,"t":4,"atk":{"side":"P","pos":4,"slot":4,"pokeID":4,"dex":390,"types":["Fire","Fire"]},"def":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":5,"crit":false,"spreadHit":false,"hp":{"before":20,"after":15,"max":20},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":36,"t":4,"user":{"side":"P","pos":0,"slot":4,"pokeID":4},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770124}
+{"ev":"MOVE","seq":37,"t":4,"user":{"side":"O","pos":3,"slot":1,"pokeID":13},"move":{"id":45,"name":"Growl","type":"Normal","cat":"STATUS"},"targets":[{"side":"P","pos":2,"slot":1,"pokeID":1}],"spread":true,"wazaTarget":5,"prio":71770123}
+{"ev":"TURN","seq":38,"t":5,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"5":0,"3":1}},"hp":{"P0":{"cur":22,"max":22},"P1":{"cur":62,"max":107},"P2":{"cur":115,"max":115},"P3":{"cur":101,"max":101},"P4":{"cur":115,"max":117},"O0":{"cur":0,"max":20},"O1":{"cur":15,"max":20}}}
+{"ev":"MOVE","seq":39,"t":5,"user":{"side":"P","pos":2,"slot":1,"pokeID":1},"move":{"id":98,"name":"Quick Attack","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71835720}
+{"ev":"DMG","seq":40,"t":5,"atk":{"side":"P","pos":4,"slot":4,"pokeID":4,"dex":390,"types":["Fire","Fire"]},"def":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":3,"crit":false,"spreadHit":false,"hp":{"before":15,"after":12,"max":20},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":41,"t":5,"user":{"side":"P","pos":0,"slot":4,"pokeID":4},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770124}
+{"ev":"DMG","seq":42,"t":5,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":62,"after":61,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":43,"t":5,"user":{"side":"O","pos":3,"slot":1,"pokeID":13},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"targets":[{"side":"P","pos":2,"slot":1,"pokeID":1}],"spread":false,"wazaTarget":0,"prio":71770123}
+{"ev":"TURN","seq":44,"t":6,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"5":0,"3":1}},"hp":{"P0":{"cur":22,"max":22},"P1":{"cur":61,"max":107},"P2":{"cur":115,"max":115},"P3":{"cur":101,"max":101},"P4":{"cur":115,"max":117},"O0":{"cur":0,"max":20},"O1":{"cur":12,"max":20}}}
+{"ev":"MOVE","seq":45,"t":6,"user":{"side":"P","pos":2,"slot":1,"pokeID":1},"move":{"id":98,"name":"Quick Attack","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71835720}
+{"ev":"DMG","seq":46,"t":6,"atk":{"side":"P","pos":4,"slot":4,"pokeID":4,"dex":390,"types":["Fire","Fire"]},"def":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":3,"crit":false,"spreadHit":false,"hp":{"before":12,"after":9,"max":20},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":47,"t":6,"user":{"side":"P","pos":0,"slot":4,"pokeID":4},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770124}
+{"ev":"DMG","seq":48,"t":6,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":4,"slot":4,"pokeID":4,"dex":390,"types":["Fire","Fire"]},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":3,"crit":false,"spreadHit":false,"hp":{"before":22,"after":19,"max":22},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":49,"t":6,"user":{"side":"O","pos":3,"slot":1,"pokeID":13},"move":{"id":1,"name":"Pound","type":"Normal","cat":"PHYS"},"targets":[{"side":"P","pos":0,"slot":4,"pokeID":4}],"spread":false,"wazaTarget":0,"prio":71770123}
+{"ev":"TURN","seq":50,"t":7,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"5":0,"3":1}},"hp":{"P0":{"cur":19,"max":22},"P1":{"cur":61,"max":107},"P2":{"cur":115,"max":115},"P3":{"cur":101,"max":101},"P4":{"cur":115,"max":117},"O0":{"cur":0,"max":20},"O1":{"cur":9,"max":20}}}
+{"ev":"MOVE","seq":51,"t":7,"user":{"side":"P","pos":2,"slot":1,"pokeID":1},"move":{"id":98,"name":"Quick Attack","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71835720}
+{"ev":"DMG","seq":52,"t":7,"atk":{"side":"P","pos":4,"slot":4,"pokeID":4,"dex":390,"types":["Fire","Fire"]},"def":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":8,"crit":true,"spreadHit":false,"hp":{"before":9,"after":1,"max":20},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":53,"t":7,"user":{"side":"P","pos":0,"slot":4,"pokeID":4},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770124}
+{"ev":"DMG","seq":54,"t":7,"atk":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"def":{"side":"P","pos":1,"slot":1,"pokeID":1,"dex":4,"types":["Fire","Fire"]},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"eff":0.50,"dmg":1,"crit":false,"spreadHit":false,"hp":{"before":61,"after":60,"max":107},"ko":false,"targetDmgRatio":4096}
+{"ev":"MOVE","seq":55,"t":7,"user":{"side":"O","pos":3,"slot":1,"pokeID":13},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"targets":[{"side":"P","pos":2,"slot":1,"pokeID":1}],"spread":false,"wazaTarget":0,"prio":71770123}
+{"ev":"TURN","seq":56,"t":8,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"5":0,"3":1}},"hp":{"P0":{"cur":19,"max":22},"P1":{"cur":60,"max":107},"P2":{"cur":115,"max":115},"P3":{"cur":101,"max":101},"P4":{"cur":115,"max":117},"O0":{"cur":0,"max":20},"O1":{"cur":1,"max":20}}}
+{"ev":"MOVE","seq":57,"t":8,"user":{"side":"P","pos":2,"slot":1,"pokeID":1},"move":{"id":98,"name":"Quick Attack","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71835720}
+{"ev":"DMG","seq":58,"t":8,"atk":{"side":"P","pos":4,"slot":4,"pokeID":4,"dex":390,"types":["Fire","Fire"]},"def":{"side":"O","pos":1,"slot":1,"pokeID":13,"dex":4,"types":["Fire","Fire"]},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"eff":1.00,"dmg":3,"crit":false,"spreadHit":false,"hp":{"before":1,"after":0,"max":20},"ko":true,"targetDmgRatio":4096}
+{"ev":"FAINT","seq":59,"t":8,"mon":{"side":"O","pos":5,"slot":1,"pokeID":13,"dex":4},"cause":"MOVE","causeId":3,"by":{"side":"P","slot":4,"pokeID":4}}
+{"ev":"MOVE","seq":60,"t":8,"user":{"side":"P","pos":0,"slot":4,"pokeID":4},"move":{"id":10,"name":"Scratch","type":"Normal","cat":"PHYS"},"targets":[{"side":"O","pos":5,"slot":0,"pokeID":12}],"spread":false,"wazaTarget":0,"prio":71770124}
+[WriteCustomSaveData] Converting custom data...
+[WriteCustomSaveData] Custom data converted successfully.
+Removing Previous File.
+Successfully wrote file to: SaveData:/SaveData.bin!
+Removing Previous File.
+Successfully wrote file to: SaveData:/Backup.bin!
+Resizing Vertex Buffer to Size: 53480
+Resizing Index Buffer to Size: 8574
+Client sent an empty message, assuming disconnect.
+Client sent an empty message, assuming disconnect.
+Client sent an empty message, assuming disconnect.
+Client sent an empty message, assuming disconnect.
+Connected.
+Connected to logging server!
+RomBase Loaded!
+>>> WALKING-SKELETON-A v1 :: dev-loop alive <<<
+Detected version: 1.3.0
+[telemetry] coverage DMG hook installed @ 0x21ADDC0
+[telemetry] HPSET ServerCommandExecutor.HPMinus hook installed @ 0x1F1D640
+[telemetry] START BTL_SERVER.Startup hook installed @ 0x1FE4AC0
+[telemetry] TURN Section_TurnStart.Execute hook installed @ 0x2174FA0
+[telemetry] WEATHER Section_ChangeWeather.Execute hook installed @ 0x21AE3A0
+[telemetry] TERRAIN Section_ChangeGround.Execute hook installed @ 0x21AE0B0
+[telemetry] MOVE Section_Fight.Execute hook installed @ 0x21B89A0
+[telemetry] FAINT Section_CheckPokeDead.Execute hook installed @ 0x21AED40
+[telemetry] SWITCH ServerCommandExecutor.MemberIn hook installed @ 0x1F1DAA0 (+cause Section hooks)
+Installing nvn Hooks.
+Installing nvnDeviceGetProcAddress Hook.
+Initializing ImGui.
+Creating ImGui.
+Setting Allocator Functions.
+Creating ImGui Context.
+Created ImGui Context.
+Setting Style to Dark.
+Initializing Backend.
+Setting Default Data/Config Data.
+Creating Backend Data.
+Setting Init Data into Backend Data.
+Adding Default Font.
+Creating Shaders.
+Loading Shaders.
+Shader data: u8[12288] = 000000000ddfbab8
+Shader Binaries Loaded! Setting up Render Data.
+Setting up ImGui Shaders.
+Finished.
+Setting up ImGui Font.
+Finished.
+Rendering Setup!
+Loading JSON save data...
+[SaveSystem$$Load] JSON save data loaded.
+[LoadCustomSaveData] Loading custom data...
+[LoadCustomSaveData] Custom data loaded successfully.
+CustomSaveData Loaded.

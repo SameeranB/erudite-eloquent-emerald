@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry/turn.json",
+  "title": "TURN event",
+  "description": "Per-turn snapshot: weather/terrain + active pos->slot map + hp. NOTE: the dup-key active-map bug (benched mons at pos=5 producing {\"5\":2,\"5\":3,...}) cannot be seen by JSON Schema (parser collapses dup keys); that class is caught at the PARSE layer in validate_log.py, not here.",
+  "allOf": [{"$ref": "_envelope.json"}],
+  "type": "object",
+  "required": ["ev", "active"],
+  "additionalProperties": true,
+  "properties": {
+    "ev": {"const": "TURN"},
+    "weather": {"$ref": "_envelope.json#/$defs/envnode"},
+    "terrain": {"$ref": "_envelope.json#/$defs/envnode"},
+    "active": {
+      "type": "object",
+      "required": ["P", "O"],
+      "additionalProperties": true,
+      "properties": {
+        "P": {"$ref": "#/$defs/posmap"},
+        "O": {"$ref": "#/$defs/posmap"}
+      }
+    },
+    "hazards": {"type": "object"},
+    "screens": {"type": "object"},
+    "hp": {
+      "type": "object",
+      "description": "Map of \"<side><pos>\" -> {cur,max}.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["cur", "max"],
+        "additionalProperties": true,
+        "properties": {
+          "cur": {"type": "integer", "minimum": 0},
+          "max": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "posmap": {
+      "type": "object",
+      "description": "pos(string 0-5) -> slot(0-5). Keys are position strings; pos 5 is the benched/junk sentinel.",
+      "propertyNames": {"pattern": "^[0-5]$"},
+      "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 5}
+    }
+  }
+}

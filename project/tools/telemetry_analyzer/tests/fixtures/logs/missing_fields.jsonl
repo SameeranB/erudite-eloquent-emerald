@@ -1,0 +1,2 @@
+{"ev":"DMG","seq":1,"t":1,"atk":{"side":"P","pos":0,"slot":0,"types":["Grass","Poison"]},"def":{"side":"O","pos":0,"slot":0,"types":["Steel","Ground"]},"move":{"id":75,"name":"RazorLeaf","type":"Grass","cat":"PHYS"},"crit":false,"spreadHit":false}
+{"ev":"DMG","seq":2,"t":1,"atk":{"side":"P","pos":0,"slot":0,"types":["Grass","Poison"]},"def":{"side":"O","pos":1,"slot":1,"types":["Water","Water"]},"move":{"id":75,"name":"RazorLeaf","type":"Grass","cat":"PHYS"},"eff":2,"dmg":88,"crit":false,"spreadHit":true,"ko":false}

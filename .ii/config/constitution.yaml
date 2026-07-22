@@ -1,0 +1,45 @@
+timestamp: '2026-07-22T06:17:35Z'
+commit_id: 0c3cf3e
+schema_version: 2
+name: erudite-diamond-eloquent-pearl
+purpose: ''
+host: claude
+subprojects:
+- name: telemetry-analyzer
+  id: telemetry-analyzer
+  root: tools/telemetry_analyzer
+  languages:
+  - python
+  frameworks: []
+  purpose: ''
+  declared_by: marker-file
+  scan:
+    exclude: []
+  test_conventions:
+    layout: ''
+    naming: ''
+    command: ''
+    runners: []
+  lint_command: ''
+  package_manager:
+    name: ''
+    commands:
+      install: ''
+      add: ''
+      remove: ''
+      update: ''
+  server:
+    command: ''
+    port: 0
+scan:
+  exclude:
+  - .git
+  - .ii
+  - .next
+  - .turbo
+  - .venv
+  - __pycache__
+  - build
+  - dist
+  - node_modules
+  - target

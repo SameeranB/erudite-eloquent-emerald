@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry/start.json",
+  "title": "START event",
+  "description": "Full both-team snapshot. Frames the start of a battle.",
+  "allOf": [{"$ref": "_envelope.json"}],
+  "type": "object",
+  "required": ["ev", "rule", "weather", "terrain", "teams"],
+  "additionalProperties": true,
+  "properties": {
+    "ev": {"const": "START"},
+    "rule": {"type": "string", "enum": ["SINGLE", "DOUBLE", "TRIPLE", "ROYAL", "MULTI"]},
+    "weather": {"type": "string"},
+    "terrain": {"type": "string"},
+    "teams": {
+      "type": "object",
+      "required": ["P", "O"],
+      "additionalProperties": true,
+      "properties": {
+        "P": {"$ref": "#/$defs/roster"},
+        "O": {"$ref": "#/$defs/roster"}
+      }
+    }
+  },
+  "$defs": {
+    "roster": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/teammon"}
+    },
+    "teammon": {
+      "type": "object",
+      "required": ["slot", "name", "types", "lv", "stats", "moves"],
+      "additionalProperties": true,
+      "properties": {
+        "slot": {"$ref": "_envelope.json#/$defs/slot"},
+        "dex": {"type": "integer", "minimum": 0},
+        "name": {"type": "string"},
+        "types": {"$ref": "_envelope.json#/$defs/typelist"},
+        "abil": {"type": "string"},
+        "item": {"type": "string"},
+        "lv": {"type": "integer", "minimum": 1, "maximum": 100},
+        "stats": {
+          "type": "object",
+          "required": ["hp", "atk", "def", "spa", "spd", "spe"],
+          "additionalProperties": true,
+          "properties": {
+            "hp": {"type": "integer", "minimum": 1},
+            "atk": {"type": "integer", "minimum": 0},
+            "def": {"type": "integer", "minimum": 0},
+            "spa": {"type": "integer", "minimum": 0},
+            "spd": {"type": "integer", "minimum": 0},
+            "spe": {"type": "integer", "minimum": 0}
+          }
+        },
+        "moves": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {"$ref": "_envelope.json#/$defs/movenode"}
+        }
+      }
+    }
+  }
+}

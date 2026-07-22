@@ -1,0 +1,512 @@
+{
+  "source": "tests/fixtures/logs/clean.jsonl",
+  "warnings": [],
+  "battle_count": 1,
+  "event_count": 22,
+  "dropped_dupkey_lines": 0,
+  "battles": [
+    {
+      "battle_index": 0,
+      "has_start": true,
+      "rule": "DOUBLE",
+      "weather": "NONE",
+      "terrain": "NONE",
+      "turns": {
+        "observed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "count": 4
+      },
+      "dmg_event_count": 7,
+      "hpset_event_count": 0,
+      "offensive": {
+        "dmg_dealt_by_type": {
+          "Grass": 184,
+          "Poison": 70,
+          "Fire": 64
+        },
+        "eff_counts_by_type": {
+          "Fire": {
+            "super": 1,
+            "neutral": 0,
+            "resisted": 0,
+            "immune": 0
+          },
+          "Grass": {
+            "super": 2,
+            "neutral": 0,
+            "resisted": 0,
+            "immune": 0
+          },
+          "Poison": {
+            "super": 0,
+            "neutral": 1,
+            "resisted": 0,
+            "immune": 0
+          }
+        },
+        "atk_types_carried": [
+          "Fire",
+          "Flying",
+          "Grass",
+          "Normal",
+          "Poison"
+        ],
+        "atk_types_used": [
+          "Fire",
+          "Grass",
+          "Poison"
+        ],
+        "atk_types_landed_super": [
+          "Fire",
+          "Grass"
+        ],
+        "carried_but_not_used": [
+          "Flying",
+          "Normal"
+        ],
+        "used_but_not_carried": [],
+        "player_move_types_per_mon": [
+          {
+            "slot": 0,
+            "name": "Venusaur",
+            "atk_move_types": [
+              "Grass",
+              "Normal",
+              "Poison"
+            ]
+          },
+          {
+            "slot": 1,
+            "name": "Charizard",
+            "atk_move_types": [
+              "Fire",
+              "Flying",
+              "Normal"
+            ]
+          }
+        ]
+      },
+      "defensive": {
+        "dmg_taken_by_type": {
+          "Water": 134,
+          "Ground": 40
+        },
+        "super_effective_hits_on_player": [
+          {
+            "incoming_type": "Water",
+            "dmg": 110,
+            "player_mon": 1,
+            "player_types": [
+              "Fire",
+              "Flying"
+            ]
+          }
+        ]
+      },
+      "answer_check_per_opponent": [
+        {
+          "opponent_mon": "Steelix",
+          "opponent_slot": 0,
+          "opponent_types": [
+            "Steel",
+            "Ground"
+          ],
+          "se_attacker_types": [
+            "Fighting",
+            "Fire",
+            "Ground",
+            "Water"
+          ],
+          "player_carries_answer": true,
+          "answering_types_carried": [
+            "Fire"
+          ],
+          "answering_types_used": [
+            "Fire"
+          ]
+        },
+        {
+          "opponent_mon": "Blastoise",
+          "opponent_slot": 1,
+          "opponent_types": [
+            "Water"
+          ],
+          "se_attacker_types": [
+            "Electric",
+            "Grass"
+          ],
+          "player_carries_answer": true,
+          "answering_types_carried": [
+            "Grass"
+          ],
+          "answering_types_used": [
+            "Grass"
+          ]
+        }
+      ],
+      "kos": {
+        "dealt_from_dmg": 1,
+        "taken_from_dmg": 0,
+        "dealt_from_hpset": 0,
+        "taken_from_hpset": 0
+      },
+      "event_counts": {
+        "turn": 3,
+        "switch": 4,
+        "move": 5,
+        "faint": 1,
+        "weather": 1,
+        "terrain": 0,
+        "dropped_dupkey_turns": 0
+      },
+      "positioning": {
+        "switch_count": 4,
+        "switches_by_side": {
+          "O": 2,
+          "P": 2
+        },
+        "switch_cause_counts": {
+          "LEAD": 4
+        },
+        "switches": [
+          {
+            "t": 0,
+            "seq": 1,
+            "side": "P",
+            "slot": 0,
+            "name": "Venusaur",
+            "cause": "LEAD"
+          },
+          {
+            "t": 0,
+            "seq": 2,
+            "side": "P",
+            "slot": 1,
+            "name": "Charizard",
+            "cause": "LEAD"
+          },
+          {
+            "t": 0,
+            "seq": 3,
+            "side": "O",
+            "slot": 0,
+            "name": "Steelix",
+            "cause": "LEAD"
+          },
+          {
+            "t": 0,
+            "seq": 4,
+            "side": "O",
+            "slot": 1,
+            "name": "Blastoise",
+            "cause": "LEAD"
+          }
+        ],
+        "leads": [
+          {
+            "side": "P",
+            "slot": 0,
+            "name": "Venusaur",
+            "t": 0
+          },
+          {
+            "side": "P",
+            "slot": 1,
+            "name": "Charizard",
+            "t": 0
+          },
+          {
+            "side": "O",
+            "slot": 0,
+            "name": "Steelix",
+            "t": 0
+          },
+          {
+            "side": "O",
+            "slot": 1,
+            "name": "Blastoise",
+            "t": 0
+          }
+        ],
+        "ko_sequence": [
+          {
+            "t": 2,
+            "seq": 15,
+            "fainted_side": "O",
+            "fainted_slot": 0,
+            "fainted_name": "Steelix",
+            "cause": "MOVE",
+            "cause_id": 53,
+            "by_side": "P",
+            "by_slot": 1,
+            "by_name": "Charizard"
+          }
+        ],
+        "kos_by_side_fainted": {
+          "O": 1
+        },
+        "turn_snapshots_used": 3,
+        "turn_snapshots_dropped": 0,
+        "field_time_per_mon": [
+          {
+            "side": "O",
+            "slot": 0,
+            "name": "Steelix",
+            "on_field_turns": [
+              1,
+              2
+            ],
+            "on_field_turn_count": 2,
+            "referenced_turns": [
+              1,
+              2
+            ],
+            "ever_on_field": true
+          },
+          {
+            "side": "O",
+            "slot": 1,
+            "name": "Blastoise",
+            "on_field_turns": [
+              1,
+              2,
+              3
+            ],
+            "on_field_turn_count": 3,
+            "referenced_turns": [
+              1,
+              2,
+              3
+            ],
+            "ever_on_field": true
+          },
+          {
+            "side": "P",
+            "slot": 0,
+            "name": "Venusaur",
+            "on_field_turns": [
+              1,
+              2,
+              3
+            ],
+            "on_field_turn_count": 3,
+            "referenced_turns": [
+              1,
+              2,
+              3
+            ],
+            "ever_on_field": true
+          },
+          {
+            "side": "P",
+            "slot": 1,
+            "name": "Charizard",
+            "on_field_turns": [
+              1,
+              2,
+              3
+            ],
+            "on_field_turn_count": 3,
+            "referenced_turns": [
+              1,
+              2,
+              3
+            ],
+            "ever_on_field": true
+          }
+        ],
+        "matchup_over_time": [
+          {
+            "t": 1,
+            "P": [
+              {
+                "pos": 0,
+                "slot": 0,
+                "name": "Venusaur",
+                "types": [
+                  "Grass",
+                  "Poison"
+                ]
+              },
+              {
+                "pos": 1,
+                "slot": 1,
+                "name": "Charizard",
+                "types": [
+                  "Fire",
+                  "Flying"
+                ]
+              }
+            ],
+            "O": [
+              {
+                "pos": 0,
+                "slot": 0,
+                "name": "Steelix",
+                "types": [
+                  "Steel",
+                  "Ground"
+                ]
+              },
+              {
+                "pos": 1,
+                "slot": 1,
+                "name": "Blastoise",
+                "types": [
+                  "Water"
+                ]
+              }
+            ]
+          },
+          {
+            "t": 2,
+            "P": [
+              {
+                "pos": 0,
+                "slot": 0,
+                "name": "Venusaur",
+                "types": [
+                  "Grass",
+                  "Poison"
+                ]
+              },
+              {
+                "pos": 1,
+                "slot": 1,
+                "name": "Charizard",
+                "types": [
+                  "Fire",
+                  "Flying"
+                ]
+              }
+            ],
+            "O": [
+              {
+                "pos": 0,
+                "slot": 0,
+                "name": "Steelix",
+                "types": [
+                  "Steel",
+                  "Ground"
+                ]
+              },
+              {
+                "pos": 1,
+                "slot": 1,
+                "name": "Blastoise",
+                "types": [
+                  "Water"
+                ]
+              }
+            ]
+          },
+          {
+            "t": 3,
+            "P": [
+              {
+                "pos": 0,
+                "slot": 0,
+                "name": "Venusaur",
+                "types": [
+                  "Grass",
+                  "Poison"
+                ]
+              },
+              {
+                "pos": 1,
+                "slot": 1,
+                "name": "Charizard",
+                "types": [
+                  "Fire",
+                  "Flying"
+                ]
+              }
+            ],
+            "O": [
+              {
+                "pos": 1,
+                "slot": 1,
+                "name": "Blastoise",
+                "types": [
+                  "Water"
+                ]
+              }
+            ]
+          }
+        ],
+        "coverage_note": null
+      },
+      "environment": {
+        "start_weather": "NONE",
+        "start_terrain": "NONE",
+        "weather_set_events": [
+          {
+            "t": 1,
+            "seq": 7,
+            "to": "RAIN",
+            "via": "MOVE_OR_ABILITY",
+            "left": 5,
+            "src_side": "P",
+            "src_slot": 1,
+            "src_name": "Charizard"
+          }
+        ],
+        "terrain_set_events": [],
+        "weather_active_turns": {
+          "NONE": {
+            "turns_active": [
+              1
+            ],
+            "turn_count": 1,
+            "left_values_seen": [
+              0
+            ]
+          },
+          "RAIN": {
+            "turns_active": [
+              2,
+              3
+            ],
+            "turn_count": 2,
+            "left_values_seen": [
+              3,
+              4
+            ]
+          }
+        },
+        "terrain_active_turns": {
+          "NONE": {
+            "turns_active": [
+              1,
+              2,
+              3
+            ],
+            "turn_count": 3,
+            "left_values_seen": [
+              0
+            ]
+          }
+        },
+        "presence_by_side": {
+          "P": [
+            {
+              "kind": "weather",
+              "to": "RAIN",
+              "via": "MOVE_OR_ABILITY",
+              "src_name": "Charizard",
+              "t": 1
+            }
+          ],
+          "O": []
+        },
+        "notes": [
+          "TERRAIN `left`=0 in all snapshots (known thin field); terrain duration cannot be derived from `left` yet."
+        ]
+      }
+    }
+  ]
+}

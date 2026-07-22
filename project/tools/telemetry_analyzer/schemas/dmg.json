@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry/dmg.json",
+  "title": "DMG event",
+  "description": "Per-target damage calc result (effectiveness, damage, attacker/defender side).",
+  "allOf": [{"$ref": "_envelope.json"}],
+  "type": "object",
+  "required": ["ev", "atk", "def", "move", "eff", "dmg", "ko"],
+  "additionalProperties": true,
+  "properties": {
+    "ev": {"const": "DMG"},
+    "atk": {"$ref": "_envelope.json#/$defs/monref"},
+    "def": {"$ref": "_envelope.json#/$defs/monref"},
+    "move": {"$ref": "_envelope.json#/$defs/movenode"},
+    "eff": {
+      "description": "Type effectiveness multiplier. Discrete chart values only.",
+      "type": "number",
+      "enum": [0, 0.25, 0.5, 1, 2, 4]
+    },
+    "dmg": {"type": "integer", "minimum": 0},
+    "crit": {"type": "boolean"},
+    "spreadHit": {"type": "boolean"},
+    "ko": {"type": "boolean"},
+    "targetDmgRatio": {"type": "integer", "minimum": 0},
+    "hp": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["before", "after", "max"],
+      "properties": {
+        "before": {"type": "integer", "minimum": 0},
+        "after": {"type": "integer"},
+        "max": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

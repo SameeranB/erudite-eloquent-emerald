@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry/hpset.json",
+  "title": "HPSET event",
+  "description": "Absolute HP set (KO confirmation). Hooked but DORMANT in current builds; schema kept defensive/open.",
+  "allOf": [{"$ref": "_envelope.json"}],
+  "type": "object",
+  "required": ["ev"],
+  "additionalProperties": true,
+  "properties": {
+    "ev": {"const": "HPSET"},
+    "mon": {"$ref": "_envelope.json#/$defs/monref"},
+    "cur": {"type": "integer", "minimum": 0},
+    "max": {"type": "integer", "minimum": 1},
+    "ko": {"type": "boolean"},
+    "cause": {"type": "string"}
+  }
+}

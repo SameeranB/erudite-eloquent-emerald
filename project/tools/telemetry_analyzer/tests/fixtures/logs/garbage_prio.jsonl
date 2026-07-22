@@ -1,0 +1,2 @@
+{"ev":"MOVE","seq":10,"t":1,"user":{"side":"P","pos":2,"slot":1},"move":{"id":52,"name":"Ember","type":"Fire","cat":"SPEC"},"targets":[{"side":"O","pos":1}],"spread":false,"wazaTarget":0,"prio":71770184}
+{"ev":"MOVE","seq":12,"t":1,"user":{"side":"O","pos":1,"slot":0},"move":{"id":89,"name":"Earthquake","type":"Ground","cat":"PHYS"},"targets":[{"side":"P","pos":0}],"spread":false,"prio":0}

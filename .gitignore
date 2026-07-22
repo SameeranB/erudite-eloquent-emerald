@@ -66,3 +66,11 @@ tools/aif2pcm/aif2pcm
 *.smolTM
 __pycache__
 .map_version
+
+# Project-local tooling / agent state
+.ii/graph.db*
+.ii/sessions/
+project/tools/**/.venv/
+project/tools/**/__pycache__/
+project/tools/**/.pytest_cache/
+project/tools/**/*.egg-info/

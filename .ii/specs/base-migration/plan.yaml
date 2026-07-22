@@ -1,0 +1,146 @@
+feature: Base-game migration to pokeemerald-expansion
+goal: >
+  Switch the project's base game off Pokémon Brilliant Diamond / Shining Pearl
+  (Switch, binary ExLaunch injection) onto rh-hideout/pokeemerald-expansion
+  (Gen 3 GBA decomp fork). Motivation: BDSP offers limited story/dialogue
+  configurability and, as of Feb 2026, Switch emulation on Mac has legally
+  collapsed — leaving the current base unbuildable/unrunnable on the team's
+  hardware. pokeemerald-expansion is a source-level C decomp that builds
+  natively on Apple Silicon, runs in mGBA, gives total freedom over dialogue,
+  scripts, and events, and already ships a Gen 9 roster + modern competitive
+  battle mechanics (Terastal, current abilities/moves/items). This unblocks the
+  real product goal: a competitive-battle-oriented Pokémon experience with
+  freely editable story/dialogue. First milestone is a clean, buildable,
+  runnable fork on Mac; the valuable BDSP-era features are reimplemented
+  natively afterward.
+requirements:
+  - Fork rh-hideout/pokeemerald-expansion as the new project base.
+  - Establish a reproducible macOS (Apple Silicon) build producing a playable
+    .gba ROM via the devkitPro/devkitARM toolchain.
+  - Verify the built ROM boots and is playable in mGBA on Apple Silicon.
+  - Confirm the base ships Gen 9 roster + modern competitive mechanics out of
+    the box (validate at product level: modern mons/moves/Terastal present).
+  - Reimplement the valuable BDSP-era features natively in the decomp, reusing
+    their DESIGN not their C++/ExLaunch code: telemetry/event log, battle-UI
+    work, Team Builder, and the post-battle diagnostic evaluator (centerpiece).
+  - Archive the BDSP/ExLaunch codebase and its Switch-specific tooling; it is no
+    longer the active build target.
+  - Fork the PLAIN pokeemerald-expansion base (not Emerald Rogue); Emerald Rogue
+    is reference-only for the competitive/team-building loop.
+  - Adopt an EXTERNAL competitive ruleset — do NOT author our own tier system.
+    Default target ruleset: Gen 9 OU (expansion implements Terastal, so Gen 9
+    tiers are the correct fit). Consume tier/banlist/clause data from Pokémon
+    Showdown via the @pkmn/dex JSON snapshot. PIN to a fixed commit/version; do
+    NOT track the monthly-shifting live tiers. At build time, generate a
+    committed ROM-native tier/legality table filtered to the species/moves/
+    abilities/items the ROM actually implements, plus a small manual override
+    layer for edge cases; re-sync deliberately per release. Bundle the MIT notice
+    and a "tier data from Pokémon Showdown / Smogon University" attribution; do
+    NOT ship Smogon's written analyses/sample-set prose.
+  - Build an in-game team-legality / ruleset enforcement layer (NOT provided by
+    the expansion). Building blocks that DO exist: caps.h (level/EV caps),
+    species_enabled.h (compile-time roster control), Sleep Clause, and Showdown
+    team-syntax import (src/data/trainers.party). Trainer teams and legal-team
+    authoring can use Showdown team syntax directly.
+  - STORY / EDUCATION LAYER (developed incrementally, town-by-town, linearly):
+    reframe the game as a Pokémon-trainer education. Each gym teaches one
+    competitive concept; the Elite Four is the "final exam" → beating it makes
+    you a Pokémon Master; the Battle Frontier is the path to Pokémon Champion.
+    Rewrite NPC/town dialogue and story beats to teach VGC concepts. Route
+    trainers pose a technical question: a correct answer lets the player skip the
+    battle; an incorrect answer forces the battle.
+acceptance:
+  - A team member on an Apple Silicon Mac can clone the fork, run the documented
+    build, and produce a ROM with no manual patching beyond documented steps.
+  - The ROM boots in mGBA and a battle can be played to completion.
+  - Modern (Gen 9) species and mechanics are confirmed present in-game.
+  - A migration map exists naming each ported concept (telemetry, battle-ui,
+    team-builder, post-battle evaluator) and its decomp reimplementation home.
+decisions:
+  - q: Which base game / ROM base to switch to?
+    a: rh-hideout/pokeemerald-expansion (Gen 3 GBA decomp fork). Wins on Mac
+       buildability, source-level story freedom, and shipped Gen 9 meta.
+  - q: Competitive bar — how modern must mechanics/roster be?
+    a: Full modern meta. Satisfied by the expansion's Gen 9 roster/mechanics
+       despite the GBA engine.
+  - q: How will players run the final mod?
+    a: Emulator on Mac/PC (mGBA). No real-hardware requirement.
+  - q: Is switching off BDSP settled?
+    a: Committed. BDSP story/dialogue limits + Feb 2026 Switch-emulator DMCA
+       collapse make staying untenable.
+  - q: Are 2D GBA-era visuals acceptable for a competitive product?
+    a: Yes. Competitive/team-building is the point; retro visuals are fine.
+  - q: Carry over existing BDSP work or fresh start?
+    a: Port concepts — reimplement telemetry, battle-UI, Team Builder, and the
+       post-battle evaluator natively in the decomp, reusing design not code.
+  - q: Fork plain expansion or Emerald Rogue 2.0?
+    a: Plain pokeemerald-expansion. Emerald Rogue is reference-only.
+  - q: Competitive ruleset target?
+    a: External ruleset (Smogon / Pokémon Showdown). Do NOT roll our own. Must
+       reconcile the changing external ruleset with the ROM's available roster.
+  - q: Is there a story concept, or capability-only?
+    a: There is a concept — "Pokémon training as education." Gyms teach
+       competitive concepts, Elite Four = final exam → Master, Battle Frontier →
+       Champion. Dialogue rewritten to teach VGC; route trainers gate battles
+       behind a technical question. Built incrementally, one town at a time.
+  - q: Build the story before or after standing up the base?
+    a: After. Milestone 1 is a buildable/runnable base on Mac; story is written
+       and developed town-by-town, linearly, as a later ongoing phase.
+  - q: Gen 9 or Gen 8 tier list, given the Gen-3 engine?
+    a: Gen 9 (OU default). Resolved by research — expansion fully implements
+       Terastal, so Gen-9 Tera-entangled banlists apply cleanly.
+  - q: How to consume the external ruleset without chasing monthly tier shifts?
+    a: Pin @pkmn/dex JSON to a fixed commit/version; build-time generate a
+       committed ROM-native tier table filtered to implemented content + manual
+       override layer; re-sync per release, never live.
+  - q: Is the "answer question to skip battle" route mechanic feasible?
+    a: Yes — ordinary poryscript branching (multichoice → VAR_RESULT → skip or
+       fall through to trainerbattle). No engine modification needed.
+  - q: Does the expansion support the Battle Frontier for the Champion endgame?
+    a: Yes — inherited from pret/pokeemerald, retained. Caveat: validate that
+       modern mechanics (Tera/Gen-9 movesets) behave inside Frontier facilities
+       early, as Frontier uses legacy party-gen/battle-setup code.
+related_domains:
+  - telemetry / event-log
+  - battle-ui
+  - team-builder
+  - post-battle diagnostic evaluator
+  - dev-environment / build tooling
+  - story / dialogue / education layer
+  - competitive ruleset / balance
+constraints:
+  - Must build and run on macOS Apple Silicon (hard priority).
+  - Emulator-only distribution (mGBA); no console-hardware target.
+  - Story/dialogue must remain freely editable at source level (the core reason
+    for the switch) — do not adopt any workflow that reintroduces a binary text
+    ceiling.
+  - 2D GBA presentation is accepted.
+  - Ruleset data: consume only the MIT-licensed Showdown data (ship the MIT
+    notice + Smogon/Showdown attribution); do NOT bundle Smogon's written
+    analyses/sample-set prose.
+  - Ruleset must be a pinned snapshot, not a live/monthly-tracking dependency.
+out_of_scope:
+  - 3D / modernized visuals.
+  - Switch / 3DS / DS bases (BDSP, SwSh, PLA, Scarlet/Violet, Gen 7, Gen 4/5).
+  - Real-hardware (flashcart/console) distribution.
+  - Line-by-line port of BDSP C++/ExLaunch code (concepts only).
+  - Authoring our own competitive ruleset/tier system (use external only).
+  - Forking Emerald Rogue 2.0 (reference-only).
+  - Writing the full story up front — Milestone 1 does NOT include story content;
+    it is written incrementally, town-by-town, in a later phase.
+open_questions:
+  - Upstream tracking strategy: hard fork vs. stay rebasable on
+    pokeemerald-expansion upstream releases (currently 1.11.x line). (technical)
+  - Native decomp reimplementation approach for each ported feature — especially
+    the telemetry/event-log sink and the post-battle diagnostic evaluator
+    (in-ROM vs. emulator-side/mGBA hook). (technical, deferred to implement)
+  - Battle Frontier modern-mechanic parity: confirm Tera / Gen-9 movesets behave
+    inside Frontier facilities before committing it as the Champion endgame, and
+    scope integration work if not. (technical, validate early)
+  - PRODUCT — the gym → competitive-concept curriculum: which concept each gym
+    teaches and the Elite-Four "final exam" content. Later PM pass, town-by-town.
+  - PRODUCT — the route-trainer question bank: authorship, format (multiple-
+    choice), difficulty scaling, per-route mapping. Content-design pass; not
+    blocking Milestone 1.
+  - PRODUCT — manual ruleset override policy on top of the pinned Smogon snapshot
+    (e.g. how to handle isNonstandard Paldea mons, unimplemented-mechanic bans).

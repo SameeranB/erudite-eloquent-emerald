@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tasks-v2.schema.json",
+  "title": "tasks.yaml v2",
+  "type": "object",
+  "required": ["tasks"],
+  "additionalProperties": false,
+  "properties": {
+    "pre_reads": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/task" }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": ["id", "depends_on", "deliverables", "files", "verify"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "integer" },
+        "depends_on": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "deliverables": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "files": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "verify": { "type": "string" },
+        "constraints": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pseudocode": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "subagent": { "type": "string" },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "model": { "type": "string" },
+        "effort": { "type": "string" },
+        "isolation": { "type": "string" },
+        "domain": { "type": "string" },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry/move.json",
+  "title": "MOVE event",
+  "description": "Move execution: user/move/targets/spread/prio. The mod's `prio` reads a wrong offset -> garbage value; the schema range below flags it.",
+  "allOf": [{"$ref": "_envelope.json"}],
+  "type": "object",
+  "required": ["ev", "user", "move", "targets", "prio"],
+  "additionalProperties": true,
+  "properties": {
+    "ev": {"const": "MOVE"},
+    "user": {"$ref": "_envelope.json#/$defs/monref"},
+    "move": {"$ref": "_envelope.json#/$defs/movenode"},
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["side", "pos"],
+        "properties": {
+          "side": {"$ref": "_envelope.json#/$defs/side"},
+          "pos": {"$ref": "_envelope.json#/$defs/pos"}
+        }
+      }
+    },
+    "spread": {"type": "boolean"},
+    "wazaTarget": {"type": "integer"},
+    "prio": {
+      "description": "Move priority bracket. Valid Gen range is -7..+5. The mod currently reads a garbage offset (values like 71770184); this range catches that bug class.",
+      "type": "integer",
+      "minimum": -7,
+      "maximum": 5
+    }
+  }
+}

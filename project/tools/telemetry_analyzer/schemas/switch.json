@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry/switch.json",
+  "title": "SWITCH event",
+  "description": "A mon switched in + cause.",
+  "allOf": [{"$ref": "_envelope.json"}],
+  "type": "object",
+  "required": ["ev", "in", "cause"],
+  "additionalProperties": true,
+  "properties": {
+    "ev": {"const": "SWITCH"},
+    "in": {"$ref": "_envelope.json#/$defs/monref"},
+    "cause": {
+      "type": "string",
+      "enum": ["LEAD", "MANUAL_OR_PIVOT", "FAINTREPLACE", "UNK"]
+    }
+  }
+}

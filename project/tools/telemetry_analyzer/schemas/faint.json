@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telemetry/faint.json",
+  "title": "FAINT event",
+  "description": "A mon fainted + cause + attribution (by).",
+  "allOf": [{"$ref": "_envelope.json"}],
+  "type": "object",
+  "required": ["ev", "mon", "cause"],
+  "additionalProperties": true,
+  "properties": {
+    "ev": {"const": "FAINT"},
+    "mon": {"$ref": "_envelope.json#/$defs/monref"},
+    "cause": {"type": "string", "enum": ["MOVE", "WEATHER", "STATUS", "HAZARD", "ITEM", "ABILITY", "RECOIL", "UNK"]},
+    "causeId": {"type": "integer"},
+    "by": {"$ref": "_envelope.json#/$defs/monref"}
+  }
+}

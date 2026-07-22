@@ -1,0 +1,2 @@
+{"ev":"TURN","seq":9,"t":1,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"2":1,"5":2,"5":3,"5":4},"O":{"1":0,"3":1}},"hp":{"P0":{"cur":117,"max":117}}}
+{"ev":"TURN","seq":19,"t":2,"weather":{"id":"NONE","left":0},"terrain":{"id":"NONE","left":0},"active":{"P":{"0":0,"1":1},"O":{"0":0,"1":1}},"hp":{"P0":{"cur":100,"max":117}}}

@@ -1,0 +1,42 @@
+# .iiignore — patterns for files/dirs to exclude from ii scan
+# Syntax: same as .gitignore. Use ! prefix to force-include paths excluded by defaults.
+#
+# Load order:
+#   1. ii.scan.walk DEFAULT_PRUNE (basename set) — always on
+#   2. This file (gitignore syntax, supports ! negation)
+#   3. .ii/config/constitution.yaml scan.exclude (basename set, per-subproject)
+#
+# All patterns below are COMMENTED OUT. Uncomment to activate.
+# Negation example: to re-include dist/keep.json, add: !dist/keep.json
+
+# >>> ii-managed-defaults >>>
+# node_modules/
+# .venv/
+# dist/
+# build/
+# .next/
+# .turbo/
+# target/
+# vendor/
+# .git/
+# .pytest_cache/
+# __pycache__/
+# *.pyc
+# *.lock
+# *.min.js
+# *.map
+# .DS_Store
+# .idea/
+# .vscode/
+
+# --- detected: python ---
+# .pytest_cache/
+# *.egg-info/
+# .mypy_cache/
+# .ruff_cache/
+# <<< ii-managed-defaults <<<
+
+# --- user ---
+spike/toolchain/
+spike/extracted/
+resources/
