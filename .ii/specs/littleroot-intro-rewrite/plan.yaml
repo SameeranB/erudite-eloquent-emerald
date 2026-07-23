@@ -1,0 +1,120 @@
+feature: Littleroot opening rewrite - trainer-career premise
+goal: >
+  Replace the vanilla "professor is in danger, you grab a ball by accident" opening with
+  one that states the hack's premise directly: Pokemon training is a career path, new
+  trainers journey the region to qualify, and each Gym Leader examines one concept. The
+  player moved to Littleroot because Dad leads the nearby Petalburg Gym and Mom wanted a
+  quiet life; the player came to start their career. The neighbour is a peer starting the
+  same journey, not a plot device. Every NPC in the region should eventually teach its
+  concept better than vanilla's flavour text does - this feature establishes that pattern
+  for the first three areas.
+beat_sequence:                # the authoritative flow, refined 2026-07-23
+  - 1. Player starts in the moving van. Mom meets them; her dialogue names the
+       Pokemon-trainer career path and that the player has come here to start it.
+  - 2. Player goes up to their room and opens the box to collect items (Running Shoes
+       + PokeNav). Clock object removed entirely; clock set silently.
+  - 3. Player comes downstairs. Keep the TV / Petalburg Gym broadcast scene, but the
+       dialogue now frames Dad as a Gym Leader the player will have to battle on their
+       own journey.
+  - 4. Mom asks the player to go meet May/Brendan next door, who is also starting out.
+  - 5. Player meets the rival; the rival asks them to come to Birch's lab. The entire
+       Birch-in-danger scene on Route 101 is skipped/deleted.
+  - 6. In the lab, the player receives the Pokedex etc. and CHOOSES A STARTER from SIX
+       options (not three), all VGC-legal, chosen for current-meta relevance.
+  - 7. Rival joins as a follower across Route 101 (partner wild battles), separates at
+       Oldale, resumes ordinary rival role.
+requirements:
+  - The truck arrival, stepping out, and meeting Mom stay structurally as-is; only the
+    dialogue changes to carry the new premise.
+  - Six starter choices, not three, are offered in the lab. All six must be VGC-legal
+    (final evolution on the Champions roster) and picked for current-meta relevance.
+    The player receives the base-stage form. See decisions for the chosen six.
+  - Mom's dialogue establishes why the family moved - Dad's Gym Leader post at Petalburg,
+    her wanting a quieter life - and that the player intends to become a trainer.
+  - The bedroom box gives Running Shoes and the PokeNav (not the Town Map).
+  - The wall clock object is removed from both bedrooms entirely. The clock is set silently.
+  - Mom introduces the neighbour as a same-age peer also starting a journey, and sends the
+    player next door.
+  - The Birch-in-danger scene on Route 101 is deleted. The player and the rival go to
+    Birch's lab together and choose their starters there.
+  - The rival accompanies the player across Route 101 to Oldale Town as a true follower NPC,
+    then separates there and resumes the ordinary rival role.
+  - The rival joins the player for wild battles on Route 101 as a battle partner.
+  - Teaching load in this section is LIGHT - it establishes the premise that Gyms examine
+    concepts, but does not yet teach mechanics. Substantive teaching begins at the first Gym.
+  - Every progression flag the deleted Birch-rescue used to set must still be set somewhere,
+    or later content softlocks. See constraints.
+acceptance:
+  - A new game can be played from the truck through to leaving Oldale Town, as both a male
+    and a female player, with no softlock and no orphaned NPC or scene.
+  - The player never sees a clock-setting screen.
+  - The player has Running Shoes and the PokeNav on leaving the bedroom.
+  - The rival visibly follows the player across Route 101 and fights alongside them.
+  - Dialogue in the section states the career premise without contradicting canon geography.
+decisions:
+  - q: Dad is "a Gym Leader here" - but Littleroot has no Gym and Norman leads Petalburg.
+    a: Keep canon geography. Dad leads the Petalburg Gym; the family moved to nearby
+      Littleroot because it is quiet. No new maps.
+  - q: Is the neighbour always Brendan?
+    a: No - keep the vanilla opposite-gender rival. Male player gets May, female gets
+      Brendan. Avoids touching the duplicated house maps and the VAR_OBJ_GFX_ID_0 forks.
+  - q: Where is the starter chosen?
+    a: Inside Birch's lab, with the rival present. Requires suppressing the C-side
+      BATTLE_TYPE_FIRST_BATTLE tutorial battle that currently fires after the choice,
+      since the player is indoors.
+  - q: How does the rival accompany the player?
+    a: True follower NPC. The expansion already ships a DPP-style NPC follower system
+      (src/follower_npc.c, script macros setfollowernpc / createfollowernpc /
+      destroyfollowernpc); it is merely disabled via FNPC_ENABLE_NPC_FOLLOWERS FALSE.
+  - q: Does the rival fight alongside the player?
+    a: Yes - enable partner wild battles on Route 101 via FNPC_FLAG_PARTNER_WILD_BATTLES.
+  - q: How much teaching in this first section?
+    a: Light. Premise only; mechanics teaching starts at the first Gym.
+  - q: What are the six starter choices?
+    a: Meta-diverse legal lines, player receives the base stage. 1 Litten->Incineroar
+      (Fire/Dark), 2 Popplio->Primarina (Water/Fairy), 3 Sprigatito->Meowscarada
+      (Grass/Dark), 4 Gible->Garchomp (Dragon/Ground), 5 Ralts->Gardevoir
+      (Psychic/Fairy), 6 Starly->Staraptor (Normal/Flying). User swapped the original
+      Riolu->Lucario pick for Starly->Staraptor on 2026-07-23.
+  - q: Keep the downstairs TV / Petalburg broadcast scene?
+    a: Yes, keep the scene; reword so it frames Dad as a Gym Leader the player will have
+      to battle on their own journey.
+  - q: Should FLAG_RESCUED_BIRCH be renamed now that nobody is rescued?
+    a: No. It has three readers and renaming means touching upstream files for no
+      behavioural gain. Keep the name, set it during the lab scene.
+related_domains:
+  - littleroot-opening
+  - event-scripts
+  - follower-system
+constraints:
+  - The deleted Birch-rescue must still, somewhere, produce FLAG_SYS_POKEMON_GET,
+    FLAG_RESCUED_BIRCH, a party mon plus VAR_STARTER_MON, VAR_BIRCH_LAB_STATE=2, a cleared
+    FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH, and the rival-bedroom hide flags. Missing
+    any of these softlocks or duplicates later content.
+  - The Route 103 rival battle must survive - it sets VAR_BIRCH_LAB_STATE=4, which gates
+    the Pokedex hand-off.
+  - The Route 101 exit block is a coord-trigger shove by a Twin NPC keyed on
+    VAR_LITTLEROOT_TOWN_STATE, not collision. Any re-timing must go through that var.
+  - Both gender variants must work. The two houses are duplicated maps with near-identical
+    scripts; shared logic lives in data/scripts/players_house.inc.
+  - Do not fork upstream files gratuitously - the tree is rebased onto
+    rh-hideout/pokeemerald-expansion.
+out_of_scope:
+  - New maps, including any Littleroot Gym.
+  - Gym Leader content and the concept curriculum itself.
+  - Teaching mechanics in this section - light premise only.
+  - Anything past Oldale Town.
+open_questions:
+  - Per-NPC dialogue for Littleroot, Route 101 and Oldale is being authored by the user
+    against a generated NPC worksheet; it is not yet written. Structure is being built
+    first with placeholder dialogue.
+  - Exact mechanism for suppressing the post-starter tutorial battle
+    (src/battle_setup.c:981) without disturbing FRLG paths that share the flag.
+  - Six-starter selection mechanism. The vanilla chooser (src/starter_choose.c) is a
+    hardcoded THREE-ball C UI. Recommended path: skip that UI entirely and place six
+    Poke Ball objects in the lab, each running a give-starter script - the lab already
+    uses exactly this pattern for the three post-game Johto starter balls (LAB-BALL-*).
+    This is the idiomatic decomp approach and avoids C UI surgery. Confirm at implement.
+  - Base-stage species to give per starter: Litten, Popplio, Sprigatito, Gible, Ralts,
+    Starly - all must resolve to valid SPECIES_* in expansion 1.16.2 (they do; Gen 9
+    roster ships).

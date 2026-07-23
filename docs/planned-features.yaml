@@ -1,6 +1,6 @@
 schema_version: 1
-last_updated: '2026-07-22T09:37:05.645966+00:00'
-last_commit: '9259e21'
+last_updated: '2026-07-23T10:03:14.426520+00:00'
+last_commit: c8fcd70
 changes: []
 notes: ''
 kind: planned_features
@@ -453,6 +453,40 @@ features:
     rationale: make check is the only real health signal - rom.sha1 is a 
       vanilla-only matching-build hash. Need a known-green baseline before 
       native evaluator work so regressions are attributable.
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: ''
+    shipped:
+    changes: []
+  - id: littleroot-intro-rewrite
+    title: Littleroot opening rewrite - trainer-career premise
+    status: in-progress
+    priority: P0
+    status_note: ''
+    description: ''
+    rationale: "Establishes the hack's core premise: Pokemon training is a career,
+      and each Gym Leader examines one concept. The opening must teach that framing
+      rather than the vanilla 'help the professor' accident."
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: ''
+    shipped:
+    changes: []
+  - id: vgc-wild-roster
+    title: Wild encounters restricted to legal base-stage Pokemon
+    status: planned
+    priority: P1
+    status_note: Base-stage = TRUE base (e.g. Azurill, not Marill) for all wild 
+      slots, per user 2026-07-23.
+    description: ''
+    rationale: 'Reinforces the trainer-career premise: you raise your own team from
+      base-stage Pokemon rather than catching finished ones. Restricting only wild
+      encounters (not compile-time roster) avoids the SPECIES_NONE / trainer-scrub
+      / save-break risks of disabling families.'
     related_domains: []
     related_files: []
     acceptance: []

@@ -1,0 +1,85 @@
+feature: Wild encounters restricted to legal base-stage Pokemon
+goal: >
+  In the wild, the player should only ever encounter the lowest evolution stage of a
+  Pokemon whose evolution family is VGC-legal per the Champions roster - plus the
+  legendaries the base game already places in the story. No evolved Pokemon appear in
+  grass, water, or fishing. This is achieved by curating the wild-encounter tables only:
+  every species stays fully compiled into the game, so it remains evolvable, tradeable,
+  usable by trainers, and listed in the Pokedex. Illegal species simply never spawn in
+  the wild. This reinforces the trainer-career premise - you raise your own team from
+  scratch rather than catching finished Pokemon.
+requirements:
+  - Only src/data/wild_encounters.json is rewritten. No species is disabled at compile
+    time; species_enabled.h is not touched.
+  - Every wild-encounter slot (land, water, rock smash, fishing) is a BASE-STAGE species -
+    one with no pre-evolution (GetSpeciesPreEvolution == SPECIES_NONE).
+  - A species is eligible for the wild only if its evolution family is legal: at least one
+    member of that family appears on the Champions roster (regulation M-B, 274 mainline
+    allowlist entries; the 35 Champions-exclusive fictional Megas have no decomp equivalent
+    and are ignored).
+  - Whole-family inclusion: if any member of an evolution family is legal, the entire family
+    is eligible - all pre-evolutions AND all sibling branches. The wild slot itself is still
+    only the base stage.
+  - Legendaries the base game already places in encounters or scripts stay exactly as they
+    are, wherever they are, whether or not they are on the roster. They are not removed and
+    their placements are not changed.
+  - Fixed slot counts are preserved. wild_encounters.json arrays are fixed-length
+    (12 land / 5 water / 5 rock smash / 10 fishing) and must stay that length - no partial
+    arrays.
+  - Any encounter table that would be left with no legal base-stage species must be
+    backfilled with a design-appropriate legal base-stage species, not left broken or
+    duplicated arbitrarily. Backfill choices are a design decision, surfaced for review.
+acceptance:
+  - A full build succeeds and make check stays green (this change touches only encounter
+    data, so the battle-test baseline of 4853 PASSED must not regress).
+  - In-game, walking through grass/surf/fishing on the opening maps yields only base-stage
+    Pokemon, and only from legal families.
+  - No wild encounter is an evolved Pokemon anywhere.
+  - Story legendaries remain encounterable exactly as in the base game.
+  - No trainer party, Battle Frontier set, in-game trade, gift, or Pokedex entry is broken,
+    because nothing was disabled.
+decisions:
+  - q: Disable illegal species at compile time, or just curate encounters?
+    a: Curate encounters only. Rewrite wild_encounters.json; leave every species compiled.
+      This avoids dangling SPECIES_NONE references, the 1582 Frontier / 856 trainer scrubs,
+      and the saveblock break that family-disabling would cause.
+  - q: How much of a branching evolution family is kept?
+    a: The whole family. If any member is legal, every member is eligible - all pre-evos and
+      all sibling branches. Matches the coherent-Pokedex intent.
+  - q: Which legendaries stay?
+    a: Any legendary the base game already places in encounters or scripts, wherever it is.
+      This is "what is already reachable", not a curated list. Since legendaries are static
+      or roaming rather than grass slots, this mostly means leaving them untouched.
+  - q: What is the source of legality truth?
+    a: /Users/caronex/Work/Personal/PokemonChampions/ChampionsRoster.json - 274 mainline
+      allowlist names, Showdown display-name format, regulation M-B. Legality itself is not
+      stored there; the roster IS the allowlist. Names must be mapped to SPECIES_* constants,
+      accounting for forme spelling differences (e.g. Raichu-Alola -> SPECIES_RAICHU_ALOLAN).
+constraints:
+  - The Champions roster uses Showdown display names, not dex numbers or SPECIES_* ids.
+    A name -> SPECIES_* mapping table must be authored, with an explicit unmapped list for
+    formes that have no clean decomp counterpart (Floette-Eternal, Meowstic-F, some
+    Paldean Tauros, all 35 fictional Megas).
+  - Evolution data lives inline in src/data/pokemon/species_info/*_families.h as
+    EVOLUTION(...) entries - there is no single evolution.h. The family graph must be parsed
+    from those files (or derived via GetSpeciesPreEvolution semantics) offline in Python.
+  - Base-stage test = GetSpeciesPreEvolution(species) == SPECIES_NONE, computed offline over
+    the species_info files for the build-time rewrite.
+  - The rewrite must be reproducible: a committed host-side script (Surface B), not a
+    hand-edit of 37k lines of JSON. Re-runnable when the roster regulation changes.
+  - Regional-form base stages count: if a family is legal and its base stage has regional
+    forms, the map's region/context decides which form is appropriate - flag ambiguous ones.
+out_of_scope:
+  - Disabling or removing any species from the game.
+  - Changing trainer parties, Battle Frontier, trades, gifts, or the Pokedex.
+  - Changing legendary placements.
+  - Encounter level curves and rates beyond what is needed to seat legal base-stage species
+    in existing slots.
+open_questions:
+  - Backfill policy for maps left with too few legal base-stage species - one house rule
+    (e.g. nearest-dex legal base stage) or per-map hand curation? Needs a pass over how many
+    of the 388 maps are actually affected before deciding.
+  - Whether fishing/water/rock-smash tables follow the same base-stage-only rule or are
+    allowed exceptions (some base-stage water/fishing species may be scarce).
+  - RESOLVED 2026-07-23: "base stage" means the TRUE base (Azurill, not Marill) for all
+    wild slots - babies included.
