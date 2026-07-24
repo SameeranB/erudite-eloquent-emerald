@@ -69,6 +69,40 @@ constraints:
     hand-edit of 37k lines of JSON. Re-runnable when the roster regulation changes.
   - Regional-form base stages count: if a family is legal and its base stage has regional
     forms, the map's region/context decides which form is appropriate - flag ambiguous ones.
+route_101_103_encounter_design:                # locked 2026-07-24, MCP-derived
+  method: >
+    Common teammates of the six starters (Blaziken, Gardevoir, Tyranitar, Swampert,
+    Raichu, Metagross) pulled from the Champions MCP (mon_detail teammates, real
+    Pikalytics M-B usage). Dropped all 530-600 BST powerhouses (Garchomp, Metagross,
+    Kingambit, Archaludon, Gholdengo, Incineroar, Basculegion, Annihilape). Encounter
+    rate is INVERSE to strength - strongest survivors sit in the rarest slots. Player
+    catches the BASE STAGE; the final it evolves into is the synergy target. Each route
+    is a satisfiable 6-distinct-species catch for the Oldale party gate.
+  rate_curve_per_route: [30, 25, 20, 15, 6, 4]   # percent, map onto the 12 land sub-slots
+  route_101:                                     # weaker average
+    - {rate: 30, catch: Sableye,       final: Sableye,    types: Dark/Ghost,     bst: 380}
+    - {rate: 25, catch: Wingull,       final: Pelipper,   types: Water/Flying,   bst: 440}
+    - {rate: 20, catch: Tandemaus,     final: Maushold,   types: Normal,         bst: 470}
+    - {rate: 15, catch: Cottonee,      final: Whimsicott, types: Grass/Fairy,    bst: 480}
+    - {rate: 6,  catch: Drilbur,       final: Excadrill,  types: Ground/Steel,   bst: 508}
+    - {rate: 4,  catch: Sneasel-Hisui, final: Sneasler,   types: Fighting/Poison,bst: 510}
+  route_103:                                     # coverage, stronger tail
+    - {rate: 30, catch: Starly,        final: Staraptor,  types: Normal/Flying,  bst: 485}
+    - {rate: 25, catch: Fletchling,    final: Talonflame, types: Fire/Flying,    bst: 499}
+    - {rate: 20, catch: Rotom,         final: Rotom-Wash, types: Electric/Water, bst: 520}
+    - {rate: 15, catch: Impidimp,      final: Grimmsnarl, types: Dark/Fairy,     bst: 510}
+    - {rate: 6,  catch: Girafarig,     final: Farigiraf,  types: Normal/Psychic, bst: 520}
+    - {rate: 4,  catch: Poltchageist,  final: Sinistcha,  types: Grass/Ghost,    bst: 508}
+  known_gaps: >
+    Flying + Normal cluster on 103; no Bug/Ice/Dragon anywhere (none are common teammates
+    of these six starters). ACCEPTED - these are only the first two routes. Missing types
+    are to be filled by the routes between Oldale and the FIRST GYM (Route 102 -> Petalburg
+    -> Route 104 etc.), designed later.
+  base_stage_note: >
+    Sableye, Aerodactyl-tier no-evo mons are their own base stage. Regional bases used
+    where the roster forme is regional (Sneasel-Hisui -> Sneasler). All 12 finals are on
+    the M-B allowlist; all 12 base species ship in expansion 1.16.2.
+
 out_of_scope:
   - Disabling or removing any species from the game.
   - Changing trainer parties, Battle Frontier, trades, gifts, or the Pokedex.
