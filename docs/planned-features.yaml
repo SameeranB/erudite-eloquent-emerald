@@ -1,6 +1,6 @@
 schema_version: 1
-last_updated: '2026-07-23T10:03:14.426520+00:00'
-last_commit: c8fcd70
+last_updated: '2026-07-24T08:25:53.047151+00:00'
+last_commit: 76f2f2b
 changes: []
 notes: ''
 kind: planned_features
@@ -487,6 +487,40 @@ features:
       base-stage Pokemon rather than catching finished ones. Restricting only wild
       encounters (not compile-time roster) avoids the SPECIES_NONE / trainer-scrub
       / save-break risks of disabling families.'
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: ''
+    shipped:
+    changes: []
+  - id: champions-custom-megas
+    title: Implement Champions-original custom Megas (Raichu etc.)
+    status: planned
+    priority: P2
+    status_note: ''
+    description: ''
+    rationale: ChampionsRoster.json defines 35 custom Megas not in mainline or 
+      the decomp (incl. Raichu-Mega-X/Y, Staraptor-Mega). Starter Pichu->Raichu 
+      depends on Mega Raichu existing to fulfill the all-starters-Mega-able 
+      design. Needs new form data, stats, Mega Stones, sprites per custom Mega.
+    related_domains: []
+    related_files: []
+    acceptance: []
+    out_of_scope: []
+    origin: ''
+    shipped:
+    changes: []
+  - id: education-quiz-battles
+    title: Quiz-gated trainer battles (education layer)
+    status: planned
+    priority: P0
+    status_note: ''
+    description: ''
+    rationale: "Core education mechanic and the project's reason for existing: every
+      trainer tests the concept of the upcoming Gym. Correct answer earns the option
+      to skip the fight; wrong answer forces it; either way the player gets Exp Candy.
+      Turns the overworld into a spaced-repetition quiz for competitive fundamentals."
     related_domains: []
     related_files: []
     acceptance: []

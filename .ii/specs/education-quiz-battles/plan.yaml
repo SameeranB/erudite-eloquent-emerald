@@ -1,0 +1,73 @@
+feature: Quiz-gated trainer battles (education layer)
+goal: >
+  Every trainer in the game becomes a pop quiz on the concept the NEXT Gym examines.
+  When the player talks to a trainer, the trainer asks one multiple-choice question drawn
+  from a shared bank for the current region's Gym concept (type effectiveness first).
+  Answer correctly and the trainer offers the player a CHOICE of whether to battle; answer
+  incorrectly and the battle is FORCED. Either way, the player receives Exp Candy at the end
+  of the interaction. This turns the overworld into spaced repetition for competitive
+  fundamentals - the project's core reason for existing - while keeping battles available to
+  players who want the XP.
+requirements:
+  - Applies to trainer-class NPCs only (NPCs with a party). Flavor NPCs keep normal dialogue.
+  - On interaction, the trainer asks ONE multiple-choice question via the standard
+    multichoice / dynmultichoice -> VAR_RESULT flow.
+  - Correct answer -> the trainer presents a yes/no "do you still want to battle?" choice.
+    Player may skip the battle or take it.
+  - Incorrect answer -> the battle is forced (normal trainerbattle).
+  - EVERY interaction ends with the player receiving Exp Candy - fixed type/amount regardless
+    of right/wrong or whether they battled. (Item exists: ITEM_EXP_CANDY_XS..XL. Pick one
+    tier as the standard reward; tune later.)
+  - A trainer that has already been quizzed/defeated does not re-trigger the quiz+reward loop
+    (one-shot per trainer, like a normal defeated trainer). Rematch behavior, if any, follows
+    the existing rematch system and does NOT re-award candy.
+  - Questions come from a SHARED per-concept bank, not per-NPC authoring. One bank per Gym
+    concept; a trainer draws a question tagged with the current region's concept.
+  - The concept a region maps to is data-driven: an authored mapping of region/area -> Gym
+    concept. The FIRST concept (pre-Gym-1, Littleroot/Oldale/Petalburg approach) is TYPE
+    EFFECTIVENESS.
+acceptance:
+  - Talking to a trainer shows a concept question; correct lets the player decline the battle,
+    wrong forces it; both paths grant the Exp Candy exactly once.
+  - The reward is not farmable (no repeat candy from the same trainer).
+  - Adding a new question to a concept bank, or a new region->concept mapping, requires editing
+    only the bank/mapping - not every trainer script.
+  - Build stays green and make check does not regress.
+decisions:
+  - q: Which NPCs are quizzed?
+    a: Trainer-class NPCs only. Flavor NPCs unaffected.
+  - q: Where do questions live?
+    a: A shared bank per Gym concept; trainers draw by the current region's concept. Not
+      per-NPC authored.
+  - q: Reward?
+    a: Fixed Exp Candy every interaction, win or lose the quiz, battle or not. Tier TBD.
+  - q: Correct vs wrong outcome?
+    a: Correct -> optional battle (player chooses). Wrong -> forced battle. Candy either way.
+constraints:
+  - Prefer a single reusable script macro / common event script that any trainer's script can
+    call with (concept-id, question-id or bank ref, trainer battle params, candy item), so the
+    per-trainer change is one call, not a bespoke rewrite. This is the make-or-break design
+    property - if each of the ~850 trainers needs hand editing, the feature is unshippable.
+  - Must interoperate with the existing trainerbattle flow, the "already defeated" flag each
+    trainer carries, and the rematch system. Reuse FLAG_TRAINER_FLAG semantics; do not double-
+    award.
+  - The quiz-skips-battle idiom is exactly the route mechanic named in vision.md - build it the
+    idiomatic poryscript/.inc way (multichoice -> VAR_RESULT -> goto_if), no engine/C change if
+    avoidable.
+  - Concept banks and the region->concept map are project-authored content; keep them in one
+    discoverable location.
+out_of_scope:
+  - Writing the full question banks for every Gym concept. This feature ships the ENGINE plus
+    the first concept's bank (type effectiveness) wired to the opening region's trainers.
+  - Gym Leader battles themselves and the concept curriculum design.
+  - Rebalancing trainer parties or the Exp Candy economy game-wide.
+open_questions:
+  - Exact Exp Candy tier for the standard reward (XS/S/M/...). Placeholder until seen in-game.
+  - Number of answer options per question (multichoice supports up to ~6) and whether wrong
+    answers are fixed distractors or randomized.
+  - How the region->concept mapping is stored (a var set on map transition, vs a lookup table
+    keyed on the map/region constant).
+  - Whether the very first opening-region trainers (Route 103+) are the pilot set for this
+    engine, since Route 101/Oldale have no trainers.
+  - Interaction with the education-evaluator / telemetry vision pieces (post-battle diagnostic)
+    - the quiz results are a natural telemetry signal; note but defer.

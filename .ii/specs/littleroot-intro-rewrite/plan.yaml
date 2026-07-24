@@ -19,10 +19,21 @@ beat_sequence:                # the authoritative flow, refined 2026-07-23
   - 4. Mom asks the player to go meet May/Brendan next door, who is also starting out.
   - 5. Player meets the rival; the rival asks them to come to Birch's lab. The entire
        Birch-in-danger scene on Route 101 is skipped/deleted.
-  - 6. In the lab, the player receives the Pokedex etc. and CHOOSES A STARTER from SIX
-       options (not three), all VGC-legal, chosen for current-meta relevance.
-  - 7. Rival joins as a follower across Route 101 (partner wild battles), separates at
-       Oldale, resumes ordinary rival role.
+  - 6. In the lab, Birch gives the POKEDEX UP FRONT, then the player CHOOSES A STARTER
+       from SIX options (all Mega-capable, meta-diverse). Birch + the rival then explain
+       the journey and the "lessons" the player will have to learn (type effectiveness,
+       etc. - one concept per Gym). The rival says they CAN'T BATTLE YET - "we need to
+       design our teams first" - and GIVES THE PLAYER POKE BALLS.
+  - 7. Rival joins as a follower across Route 101 (partner wild battles) to Oldale.
+  - 8. CATCHING PHASE. Routes 101 and 103 are open for catching; Route 102 (toward
+       Petalburg / Gym 1) is BLOCKED. Player fills a team.
+  - 9. OLDALE FULL-PARTY GATE. Meeting the rival at Oldale's far side checks party size:
+       if fewer than 6, the player is BLOCKED and urged to catch more to build synergies.
+       When the party is full (6), the gate opens.
+  - 10. After the gate, the RIVAL'S FIRST BATTLE happens - the payoff of team-building.
+        Then progression continues west to Route 102 / Petalburg.
+  - "NOTE: the pokemon-catching TUTORIAL is removed entirely; the party gate teaches
+    catching by necessity instead."
 requirements:
   - The truck arrival, stepping out, and meeting Mom stay structurally as-is; only the
     dialogue changes to carry the new premise.
@@ -71,11 +82,48 @@ decisions:
   - q: How much teaching in this first section?
     a: Light. Premise only; mechanics teaching starts at the first Gym.
   - q: What are the six starter choices?
-    a: Meta-diverse legal lines, player receives the base stage. 1 Litten->Incineroar
-      (Fire/Dark), 2 Popplio->Primarina (Water/Fairy), 3 Sprigatito->Meowscarada
-      (Grass/Dark), 4 Gible->Garchomp (Dragon/Ground), 5 Ralts->Gardevoir
-      (Psychic/Fairy), 6 Starly->Staraptor (Normal/Flying). User swapped the original
-      Riolu->Lucario pick for Starly->Staraptor on 2026-07-23.
+    a: REVISED 2026-07-24. Six Mega-capable, meta-diverse legal lines, each a distinct
+      playstyle seed for a first VGC team; player receives the base stage. 1 Torchic->
+      Blaziken (Fire/Fighting, Speed Boost hyper-offense), 2 Ralts->Gardevoir
+      (Psychic/Fairy, Trick Room special nuke), 3 Larvitar->Tyranitar (Rock/Dark, sand),
+      4 Mudkip->Swampert (Water/Ground, rain), 5 Pichu->Raichu (Electric, fast pivot /
+      speed control), 6 Beldum->Metagross (Steel/Psychic, balanced bulky offense).
+      Six distinct primary types, six distinct archetypes.
+    a_note: >
+      Superseded earlier lineups (the first non-Mega set Litten/Popplio/Sprigatito/
+      Gible/Ralts/Starly that the initial build used, and an intermediate archetype set).
+      Requirement added by user: ALL six finals must be Mega-capable, as seeds for a
+      first VGC-legal team.
+  - q: Is Raichu Mega-capable? (I initially said no.)
+    a: Yes. Raichu-Mega-X and Raichu-Mega-Y are Champions-ORIGINAL custom Megas in
+      ChampionsRoster.json (championsOriginal list, 35 custom Megas incl. Staraptor-Mega).
+      They are NOT in mainline and NOT in the decomp (expansion 1.16.2), which ships only
+      the mainline Mega set.
+  - q: Does the opening build need the custom Mega implemented?
+    a: No. Giving base Pichu works today. Making its Raichu actually Mega-evolve is a
+      separate downstream content feature (new form + stats + Mega Stone + sprite) tracked
+      apart from the opening. The other five starters' Megas already exist in the ROM.
+  - q: When is the Pokedex given?
+    a: UP FRONT by Birch in the lab, before/with the starter choice - not after the rival
+      battle as in vanilla. Simplifies the flag chain (VAR_BIRCH_LAB_STATE no longer needs
+      the Route 103 battle to unlock the dex).
+  - q: Does the rival battle immediately after the starter (vanilla Route 103)?
+    a: No. Rival explicitly won't battle until teams are built. The rival's first battle
+      moves to AFTER the Oldale full-party gate, as the payoff of the catching phase.
+  - q: What gets the player Poke Balls?
+    a: The rival hands them over in the lab right after the starter/journey talk, framed as
+      "we need these to build our teams". (Vanilla gave 5 Poke Balls later via the rival in
+      the post-Pokedex lab scene; that hand-off moves up.)
+  - q: Which routes are open for catching before the party gate?
+    a: Routes 101 and 103. Route 102 (west of Oldale, toward Petalburg/Gym 1) stays blocked
+      until the party is full - reuse the existing Oldale west-exit roadblock (the footprints
+      Maniac) as the gate actor.
+  - q: How strict is the Oldale party gate?
+    a: Hard block - party must hold 6 Pokemon before the west exit opens. User rejected the
+      "let duplicates count" option, so the intent is 6 DISTINCT species; if a distinct-species
+      party check proves costly to script, fall back to a plain count-of-6 and flag it.
+  - q: Is the catching tutorial kept?
+    a: No. Removed entirely. The party gate teaches catching by necessity.
   - q: Keep the downstairs TV / Petalburg broadcast scene?
     a: Yes, keep the scene; reword so it frames Dad as a Gym Leader the player will have
       to battle on their own journey.
@@ -104,6 +152,22 @@ out_of_scope:
   - Gym Leader content and the concept curriculum itself.
   - Teaching mechanics in this section - light premise only.
   - Anything past Oldale Town.
+party_gate_and_catch:
+  - The Oldale west-exit roadblock (the footprints Maniac, blocks until FLAG_ADVENTURE_STARTED)
+    is repurposed as the 6-party gate actor. It blocks Route 102 / Petalburg until the party
+    holds 6 (intended distinct) Pokemon.
+  - Routes 101 and 103 must be reachable and catchable BEFORE the gate. Route 103's normal
+    rival-battle block must be lifted for the catching phase (the rival battle now happens
+    AFTER the gate, not on 103).
+  - FEASIBILITY DEPENDENCY on vgc-wild-roster: with wild spawns restricted to base-stage legal
+    species, Routes 101 + 103 together must contain >= 6 distinct catchable species, or the
+    hard gate is unsatisfiable. This must be verified (and the encounter tables enriched if
+    short) as part of building the gate. The roster feature is not yet implemented; sequence
+    accordingly.
+  - The deleted rival-rescue flag hand-offs (FLAG_SYS_POKEMON_GET, FLAG_RESCUED_BIRCH,
+    VAR_STARTER_MON, etc.) are already reproduced in the lab give-starter path (built).
+    Moving the rival battle to post-gate must preserve VAR_BIRCH_LAB_STATE / Pokedex flag
+    consistency, now simpler because the Pokedex is given up front.
 open_questions:
   - Per-NPC dialogue for Littleroot, Route 101 and Oldale is being authored by the user
     against a generated NPC worksheet; it is not yet written. Structure is being built
