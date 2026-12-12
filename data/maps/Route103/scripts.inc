@@ -19,9 +19,19 @@ Route103_EventScript_OpenAlteringCave::
 
 Route103_EventScript_Rival::
 	lockall
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_lt VAR_RESULT, PARTY_SIZE, Route103_EventScript_RivalTeamNotReady
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, Route103_EventScript_RivalMay
 	goto_if_eq VAR_RESULT, FEMALE, Route103_EventScript_RivalBrendan
+	end
+
+@ Party isn't full yet: the rival turns the player away, no battle.
+Route103_EventScript_RivalTeamNotReady::
+	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Route103_Text_RivalTeamNotReady, MSGBOX_DEFAULT
+	releaseall
 	end
 
 Route103_EventScript_RivalMay::
@@ -138,11 +148,11 @@ Route103_EventScript_RivalExitFacingSouth::
 
 Route103_EventScript_RivalEnd::
 	removeobject LOCALID_ROUTE103_RIVAL
-	setvar VAR_BIRCH_LAB_STATE, 4
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setflag FLAG_HIDE_ROUTE_103_RIVAL
 	setflag FLAG_DEFEATED_RIVAL_ROUTE103
-	setvar VAR_OLDALE_RIVAL_STATE, 1
-	clearflag FLAG_HIDE_OLDALE_TOWN_RIVAL
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	@ Opens the Oldale west road toward Route 102 / Petalburg.
+	setvar VAR_OLDALE_TOWN_STATE, 1
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	releaseall
@@ -291,13 +301,19 @@ Route103_Text_MayRoute103Pokemon:
 	.string "on ROUTE 103 include…$"
 
 Route103_Text_MayLetsBattle:
-	.string "Oh, hi, {PLAYER}{KUN}!\p"
-	.string "…Oh, I see, my dad gave you\n"
-	.string "a POKéMON as a gift.\p"
-	.string "Since we're here, let's have a quick\n"
-	.string "battle!\p"
-	.string "I'll give you a taste of what being\n"
-	.string "a TRAINER is like.$"
+	.string "You made it, {PLAYER}{KUN}!\p"
+	.string "And a full team of six - just like\n"
+	.string "we agreed.\p"
+	.string "My squad's ready too. Let's see whose\n"
+	.string "team-building paid off!$"
+
+Route103_Text_RivalTeamNotReady:
+	.string "Hey, {PLAYER}!\p"
+	.string "Whoa - your party's still got empty\n"
+	.string "slots.\p"
+	.string "Fill all six before you challenge me.\n"
+	.string "A real battle needs a real team.\p"
+	.string "Go catch some more and come back!$"
 
 Route103_Text_MayDefeated:
 	.string "Wow! That's great!\n"
@@ -318,12 +334,11 @@ Route103_Text_BrendanRoute103Pokemon:
 	.string "that one that live on ROUTE 103…$"
 
 Route103_Text_BrendanLetsBattle:
-	.string "Hey, it's {PLAYER}!\p"
-	.string "…Oh, yeah, Dad gave you a POKéMON.\p"
-	.string "Since we're here, how about a little\n"
-	.string "battle?\p"
-	.string "I'll teach you what being a TRAINER's\n"
-	.string "about!$"
+	.string "There you are, {PLAYER}!\p"
+	.string "Six POKéMON, a team all your own -\n"
+	.string "you held up your end.\p"
+	.string "Mine's ready too. Let's find out whose\n"
+	.string "team came together better!$"
 
 Route103_Text_BrendanDefeated:
 	.string "Huh, {PLAYER}, you're not too shabby.$"

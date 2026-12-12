@@ -1,6 +1,6 @@
 schema_version: 1
-last_updated: '2026-07-24T08:25:53.047151+00:00'
-last_commit: 76f2f2b
+last_updated: '2026-07-24T08:39:01.679007+00:00'
+last_commit: c31a507
 changes: []
 notes: ''
 kind: planned_features
@@ -480,8 +480,9 @@ features:
     title: Wild encounters restricted to legal base-stage Pokemon
     status: planned
     priority: P1
-    status_note: Base-stage = TRUE base (e.g. Azurill, not Marill) for all wild 
-      slots, per user 2026-07-23.
+    status_note: Route 101/103 encounter design LOCKED 2026-07-24 (MCP-derived, 
+      strength-graded, 6 distinct per route to satisfy the Oldale party gate). 
+      Missing types deferred to Oldale->Gym1 routes.
     description: ''
     rationale: 'Reinforces the trainer-career premise: you raise your own team from
       base-stage Pokemon rather than catching finished ones. Restricting only wild

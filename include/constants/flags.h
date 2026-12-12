@@ -51,13 +51,13 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
+#define FLAG_RECEIVED_BEDROOM_BOX_ITEMS      0x20 // Opened the cardboard box in the player's bedroom
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_1  0x21 // Litten ball in the intro starter lineup
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_2  0x22 // Popplio ball in the intro starter lineup
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_3  0x23 // Sprigatito ball in the intro starter lineup
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_4  0x24 // Gible ball in the intro starter lineup
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_5  0x25 // Ralts ball in the intro starter lineup
+#define FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_6  0x26 // Starly ball in the intro starter lineup
 #define FLAG_UNUSED_0x027    0x27 // Unused Flag
 #define FLAG_UNUSED_0x028    0x28 // Unused Flag
 #define FLAG_UNUSED_0x029    0x29 // Unused Flag

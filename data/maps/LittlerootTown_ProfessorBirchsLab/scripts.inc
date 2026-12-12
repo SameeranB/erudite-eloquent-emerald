@@ -22,6 +22,7 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 LittlerootTown_ProfessorBirchsLab_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
+	call LittlerootTown_ProfessorBirchsLab_EventScript_SetupIntroStarters
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
@@ -47,6 +48,295 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	end
+
+@ ---------------------------------------------------------------------------
+@ Intro starter selection (six Poke Ball objects). Replaces the deleted Route 101
+@ Birch-rescue as the source of the starter, FLAG_SYS_POKEMON_GET, FLAG_RESCUED_BIRCH,
+@ VAR_STARTER_MON, the rival-bedroom hide flags, and Route 101 exit unblock.
+@ ---------------------------------------------------------------------------
+
+LittlerootTown_ProfessorBirchsLab_EventScript_SetupIntroStarters::
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStartersDone
+	goto_if_ge VAR_LITTLEROOT_RIVAL_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_ShowIntroStarters
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	call LittlerootTown_ProfessorBirchsLab_EventScript_HideIntroStarterBalls
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_IntroStartersDone::
+	call LittlerootTown_ProfessorBirchsLab_EventScript_HideIntroStarterBalls
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_ShowIntroStarters::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_1
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_2
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_3
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_4
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_5
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_6
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_HideIntroStarterBalls::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_1
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_2
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_3
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_4
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_5
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_STARTER_6
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchIntroChooseStarter::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchIntroChooseStarter, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_StarterTorchic::
+	lockall
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterTaken
+	showmonpic SPECIES_TORCHIC, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ConfirmStarter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterDeclined
+	hidemonpic
+	setvar VAR_STARTER_MON, 1
+	bufferspeciesname STR_VAR_1, SPECIES_TORCHIC
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_TORCHIC
+	givemon SPECIES_TORCHIC, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedIntroStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_StarterMudkip::
+	lockall
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterTaken
+	showmonpic SPECIES_MUDKIP, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ConfirmStarter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterDeclined
+	hidemonpic
+	setvar VAR_STARTER_MON, 2
+	bufferspeciesname STR_VAR_1, SPECIES_MUDKIP
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_MUDKIP
+	givemon SPECIES_MUDKIP, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedIntroStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_StarterLarvitar::
+	lockall
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterTaken
+	showmonpic SPECIES_LARVITAR, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ConfirmStarter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterDeclined
+	hidemonpic
+	setvar VAR_STARTER_MON, 0
+	bufferspeciesname STR_VAR_1, SPECIES_LARVITAR
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_LARVITAR
+	givemon SPECIES_LARVITAR, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedIntroStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_StarterBeldum::
+	lockall
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterTaken
+	showmonpic SPECIES_BELDUM, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ConfirmStarter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterDeclined
+	hidemonpic
+	setvar VAR_STARTER_MON, 0
+	bufferspeciesname STR_VAR_1, SPECIES_BELDUM
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_BELDUM
+	givemon SPECIES_BELDUM, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedIntroStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_StarterRalts::
+	lockall
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterTaken
+	showmonpic SPECIES_RALTS, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ConfirmStarter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterDeclined
+	hidemonpic
+	setvar VAR_STARTER_MON, 1
+	bufferspeciesname STR_VAR_1, SPECIES_RALTS
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_RALTS
+	givemon SPECIES_RALTS, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedIntroStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_StarterPichu::
+	lockall
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterTaken
+	showmonpic SPECIES_PICHU, 10, 3
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ConfirmStarter, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterDeclined
+	hidemonpic
+	setvar VAR_STARTER_MON, 2
+	bufferspeciesname STR_VAR_1, SPECIES_PICHU
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_PICHU
+	givemon SPECIES_PICHU, 5
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedIntroStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterDeclined::
+	hidemonpic
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_IntroStarterTaken::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedIntroStarter::
+	playfanfare MUS_OBTAIN_ITEM
+	message LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_FinishIntroStarter
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_FinishIntroStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_FinishIntroStarter::
+	call LittlerootTown_ProfessorBirchsLab_EventScript_JourneyAndPokedexScene
+	call LittlerootTown_ProfessorBirchsLab_EventScript_RivalCoPick
+	call LittlerootTown_ProfessorBirchsLab_EventScript_SetIntroStarterProgress
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_StarterGoWithRival, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Task 1: the rival visibly claims a partner of their own from the remaining
+@ balls, then agrees to walk the player as far as Oldale. Narrative only - no
+@ rival party object is created.
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalCoPick::
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_RivalCoPick, MSGBOX_DEFAULT
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_RivalWalkToOldale, MSGBOX_DEFAULT
+	return
+
+@ A2 journey/lessons beat + A1 Pokedex UP FRONT + rival hands over 5 Poke Balls.
+@ Runs immediately after the starter is received, before the player leaves the lab.
+LittlerootTown_ProfessorBirchsLab_EventScript_JourneyAndPokedexScene::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_JourneyExplanation, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex
+	waitfanfare
+	setflag FLAG_SYS_POKEDEX_GET
+	special SetUnlockedPokedexFlags
+	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
+	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_RivalCantBattleYet, MSGBOX_DEFAULT
+	giveitem ITEM_POKE_BALL, 5
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_RivalGaveBalls, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_SetIntroStarterProgress::
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setvar VAR_BIRCH_LAB_STATE, 3
+	setvar VAR_LITTLEROOT_TOWN_STATE, 3
+	setvar VAR_LITTLEROOT_RIVAL_STATE, 4
+	setflag FLAG_ADVENTURE_STARTED
+	setflag FLAG_HIDE_ROUTE_103_RIVAL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	removeobject LOCALID_BIRCHS_LAB_RIVAL
+	call LittlerootTown_ProfessorBirchsLab_EventScript_HideIntroStarterBalls
+	removeobject LOCALID_BIRCHS_LAB_STARTER_1
+	removeobject LOCALID_BIRCHS_LAB_STARTER_2
+	removeobject LOCALID_BIRCHS_LAB_STARTER_3
+	removeobject LOCALID_BIRCHS_LAB_STARTER_4
+	removeobject LOCALID_BIRCHS_LAB_STARTER_5
+	removeobject LOCALID_BIRCHS_LAB_STARTER_6
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_HideMayBedroom
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_HideBrendanBedroom
+	call LittlerootTown_ProfessorBirchsLab_EventScript_CreateRivalFollower
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_HideMayBedroom::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_HideBrendanBedroom::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_CreateRivalFollower::
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_CreateFollowerMay
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_CreateFollowerBrendan
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_CreateFollowerMay::
+	createfollowernpc OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, FNPC_ALL_LAND, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFollowerTalk, PARTNER_STEVEN
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_CreateFollowerBrendan::
+	createfollowernpc OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL, FNPC_ALL_LAND, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFollowerTalk, PARTNER_STEVEN
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalFollowerTalk::
+	lockall
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_RivalFollowerTalk, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LittlerootTown_ProfessorBirchsLab_Text_BirchIntroChooseStarter:
+	.string "Ah, {PLAYER}! Welcome.\p"
+	.string "These six POKéMON are looking for a\n"
+	.string "TRAINER to partner with.\p"
+	.string "Go on - choose the one you'd like to\n"
+	.string "start your team with.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ConfirmStarter:
+	.string "So this POKéMON is your first partner.\n"
+	.string "A fine choice!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_StarterGoWithRival:
+	.string "Take good care of it, and head out\n"
+	.string "when you're ready.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_RivalCoPick:
+	.string "No way I'm heading out without a\n"
+	.string "partner of my own!\p"
+	.string "This one's got the look of a\n"
+	.string "winner - it's coming with me.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_RivalWalkToOldale:
+	.string "Come on - I'll walk with you as\n"
+	.string "far as OLDALE TOWN.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_RivalFollowerTalk:
+	.string "Let's find some POKéMON together!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_JourneyExplanation:
+	.string "Here's how the journey works.\p"
+	.string "Eight GYM LEADERS wait across the\n"
+	.string "region, and each one tests a single\l"
+	.string "idea about battling.\p"
+	.string "Win their badges and you'll have\n"
+	.string "proven you truly understand POKéMON.\p"
+	.string "The very first thing every TRAINER\n"
+	.string "must master is type effectiveness -\l"
+	.string "which POKéMON types beat which.\p"
+	.string "The TRAINERS you meet will quiz you\n"
+	.string "on it along the way.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_RivalCantBattleYet:
+	.string "I'd love to battle you… but not yet.\p"
+	.string "Neither of us has a real team!\p"
+	.string "We should each catch some POKéMON\n"
+	.string "and build one first.\p"
+	.string "Here - take these POKé BALLS to get\n"
+	.string "you started.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_RivalGaveBalls:
+	.string "Catch some partners out there, then\n"
+	.string "come find me past OLDALE TOWN!$"
 
 LittlerootTown_ProfessorBirchsLab_OnWarp:
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
@@ -463,6 +753,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
 	lock
 	faceplayer
+	goto_if_unset FLAG_SYS_POKEMON_GET, LittlerootTown_ProfessorBirchsLab_EventScript_BirchIntroChooseStarter
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting
 	goto_if_unset FLAG_HAS_MATCH_CALL, LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister

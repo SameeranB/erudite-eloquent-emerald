@@ -124,6 +124,23 @@ decisions:
       party check proves costly to script, fall back to a plain count-of-6 and flag it.
   - q: Is the catching tutorial kept?
     a: No. Removed entirely. The party gate teaches catching by necessity.
+  - q: Where is the rival battle and the full-party gate? (REVISED 2026-07-24)
+    a: On ROUTE 103 - the vanilla rival-battle location. Earlier I put both at the Oldale
+      west exit; corrected. The rival waits on Route 103. If the player's party is < 6 the
+      rival tells them to come back; at 6 the rival battle fires. Winning it opens the west
+      road out of Oldale to Petalburg (sets VAR_OLDALE_TOWN_STATE / the flags the old gate
+      set). The 6-party requirement now gates the Route 103 rival battle, not the Oldale
+      west block directly.
+  - q: Does the rival pick a starter too?
+    a: Yes. The rival is PRESENT in the lab and visibly picks their own starter alongside
+      the player, then says they will walk with the player to Oldale.
+  - q: What does the rival say at Oldale?
+    a: They need to do some research; the player should meet them on Route 103 once their
+      team is ready. Then the follower is dismissed and the rival is stationed on Route 103.
+  - q: What level is the rival's team?
+    a: Dynamically matched to the player's party at battle time (a true mirror), not a fixed
+      level. Needs a level-scaling hook since trainer parties are normally fixed-level;
+      implement the minimal mechanism the expansion allows.
   - q: Keep the downstairs TV / Petalburg broadcast scene?
     a: Yes, keep the scene; reword so it frames Dad as a Gym Leader the player will have
       to battle on their own journey.

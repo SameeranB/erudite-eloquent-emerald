@@ -1861,10 +1861,44 @@ void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon 
     }
 }
 
+// Littleroot-intro custom hook: the Route 103 rival battle mirrors the player's
+// team level instead of using the fixed levels in the trainer data. Returns the
+// highest level among the player's (non-egg) party, clamped to [1, MAX_LEVEL].
+static u32 GetRivalMirrorLevel(void)
+{
+    u32 i, level, best = 0;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES, NULL) == SPECIES_NONE)
+            continue;
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG, NULL))
+            continue;
+        level = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL, NULL);
+        if (level > best)
+            best = level;
+    }
+    if (best < 1)
+        best = 1;
+    if (best > MAX_LEVEL)
+        best = MAX_LEVEL;
+    return best;
+}
+
+static bool32 IsRivalRoute103Trainer(const struct Trainer *trainer)
+{
+    return trainer == GetTrainerStructFromId(TRAINER_MAY_ROUTE_103_TREECKO)
+        || trainer == GetTrainerStructFromId(TRAINER_MAY_ROUTE_103_TORCHIC)
+        || trainer == GetTrainerStructFromId(TRAINER_MAY_ROUTE_103_MUDKIP)
+        || trainer == GetTrainerStructFromId(TRAINER_BRENDAN_ROUTE_103_TREECKO)
+        || trainer == GetTrainerStructFromId(TRAINER_BRENDAN_ROUTE_103_TORCHIC)
+        || trainer == GetTrainerStructFromId(TRAINER_BRENDAN_ROUTE_103_MUDKIP);
+}
+
 u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer, bool32 halfTeam, u32 battleTypeFlags)
 {
     u32 personalityValue;
     u8 monsCount;
+    bool32 mirrorRivalLevel = IsRivalRoute103Trainer(trainer);
     if (battleTypeFlags & BATTLE_TYPE_TRAINER && !(battleTypeFlags & (BATTLE_TYPE_FRONTIER
                                                                         | BATTLE_TYPE_EREADER_TRAINER
                                                                         | BATTLE_TYPE_TRAINER_HILL)))
@@ -1915,7 +1949,8 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 otId.method = OT_ID_PRESET;
                 otId.value = HIHALF(personalityValue) ^ LOHALF(personalityValue);
             }
-            CreateMon(&party[i], partyData[monIndex].species, partyData[monIndex].lvl, personalityValue, otId);
+            u32 monLevel = mirrorRivalLevel ? GetRivalMirrorLevel() : partyData[monIndex].lvl;
+            CreateMon(&party[i], partyData[monIndex].species, monLevel, personalityValue, otId);
             SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[monIndex].heldItem);
 
             CustomTrainerPartyAssignMoves(&party[i], &partyData[monIndex]);

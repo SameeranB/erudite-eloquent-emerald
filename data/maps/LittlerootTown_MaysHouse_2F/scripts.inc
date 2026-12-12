@@ -70,8 +70,12 @@ LittlerootTown_MaysHouse_2F_EventScript_MeetMay::
 	call_if_eq VAR_FACING, DIR_EAST, LittlerootTown_MaysHouse_2F_EventScript_MeetMayEast
 	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
-	setvar VAR_LITTLEROOT_TOWN_STATE, 1
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
+	msgbox RivalsHouse_2F_Text_RivalGoToLab, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_RIVALS_HOUSE_2F_RIVAL, LittlerootTown_MaysHouse_2F_Movement_MayExitsToLab
+	waitmovement 0
+	removeobject LOCALID_RIVALS_HOUSE_2F_RIVAL
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	releaseall
@@ -128,6 +132,20 @@ LittlerootTown_MaysHouse_2F_Movement_MayEnters:
 	walk_down
 	walk_down
 	walk_in_place_faster_right
+	step_end
+
+@ From the PC tile (8,2) back to the stairs at (1,1), then off-screen.
+LittlerootTown_MaysHouse_2F_Movement_MayExitsToLab:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_left
+	walk_left
+	walk_up
+	walk_up
 	step_end
 
 LittlerootTown_MaysHouse_2F_Movement_MayApproachPlayerNorth:
@@ -358,6 +376,12 @@ RivalsHouse_2F_Text_BrendanWhoAreYou:
 RivalsHouse_2F_Text_BrendanGettingReady:
 	.string "POKéMON fully restored…\n"
 	.string "Items all packed, and…$"
+
+RivalsHouse_2F_Text_RivalGoToLab:
+	.string "Oh - you must be the new neighbor!\p"
+	.string "I'm heading to PROF. BIRCH's lab to\n"
+	.string "pick my first POKéMON. Come with me -\l"
+	.string "you should get one too!$"
 
 RivalsHouse_2F_Text_ItsRivalsPokeBall:
 	.string "It's {RIVAL}'s POKé BALL!\p"

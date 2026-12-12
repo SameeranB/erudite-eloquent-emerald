@@ -40,25 +40,39 @@ PlayersHouse_1F_EventScript_MomGoSeeRoom::
 	releaseall
 	end
 
-LittlerootTown_BrendansHouse_2F_EventScript_WallClock::
+@ The cardboard box in the player's bedroom. Replaces the wall clock as the
+@ gate that advances the intro, and hands out the RUNNING SHOES and POKENAV.
+LittlerootTown_BrendansHouse_2F_EventScript_MovingBox::
 	lockall
 	setvar VAR_0x8004, MALE
-	goto PlayersHouse_2F_EventScript_WallClock
+	goto PlayersHouse_2F_EventScript_MovingBox
 	end
 
-LittlerootTown_MaysHouse_2F_EventScript_WallClock::
+LittlerootTown_MaysHouse_2F_EventScript_MovingBox::
 	lockall
 	setvar VAR_0x8004, FEMALE
-	goto PlayersHouse_2F_EventScript_WallClock
+	goto PlayersHouse_2F_EventScript_MovingBox
 	end
 
-PlayersHouse_2F_EventScript_WallClock::
-	goto_if_set FLAG_SET_WALL_CLOCK, PlayersHouse_2F_EventScript_CheckWallClock
-	msgbox PlayersHouse_2F_Text_ClockIsStopped, MSGBOX_DEFAULT
-	call PlayersHouse_2F_EventScript_SetWallClock
+PlayersHouse_2F_EventScript_MovingBox::
+	goto_if_set FLAG_RECEIVED_BEDROOM_BOX_ITEMS, PlayersHouse_2F_EventScript_MovingBoxEmpty
+	msgbox PlayersHouse_2F_Text_OpenedTheBox, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message PlayersHouse_2F_Text_SwitchShoesWithRunningShoes
+	waitfanfare
+	setflag FLAG_RECEIVED_RUNNING_SHOES
+	setflag FLAG_SYS_B_DASH
+	msgbox PlayersHouse_2F_Text_ExplainRunningShoes, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message PlayersHouse_2F_Text_ReceivedPokenav
+	waitfanfare
+	setflag FLAG_SYS_POKENAV_GET
+	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_RECEIVED_BEDROOM_BOX_ITEMS
+	call PlayersHouse_2F_EventScript_SetClockSilently
+	goto_if_ne VAR_LITTLEROOT_INTRO_STATE, 5, PlayersHouse_2F_EventScript_MovingBoxDone
 	delay 30
 	setvar VAR_LITTLEROOT_INTRO_STATE, 6
-	setflag FLAG_SET_WALL_CLOCK
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_1
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_PLAYERS_HOUSE_VIGOROTH_2
 	checkplayergender
@@ -68,6 +82,27 @@ PlayersHouse_2F_EventScript_WallClock::
 	removeobject VAR_0x8008
 	releaseall
 	end
+
+PlayersHouse_2F_EventScript_MovingBoxDone::
+	releaseall
+	end
+
+PlayersHouse_2F_EventScript_MovingBoxNoRoom::
+	msgbox PlayersHouse_2F_Text_BoxNoRoom, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PlayersHouse_2F_EventScript_MovingBoxEmpty::
+	msgbox PlayersHouse_2F_Text_BoxIsEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Starts the game clock at a default time without showing the player any UI.
+PlayersHouse_2F_EventScript_SetClockSilently::
+	initclock 10, 0
+	special InitTimeBasedEvents
+	setflag FLAG_SET_WALL_CLOCK
+	return
 
 PlayersHouse_2F_EventScript_MomComesUpstairsMale::
 	setvar VAR_0x8008, LOCALID_PLAYERS_HOUSE_2F_MOM
@@ -95,17 +130,18 @@ PlayersHouse_2F_EventScript_MomComesUpstairsFemale::
 	waitmovement 0
 	return
 
+@ Unused by the intro; kept for the debug menu's "Set wall clock" option.
+PlayersHouse_2F_EventScript_SetWallClock::
+	fadescreen FADE_TO_BLACK
+	special StartWallClock
+	return
+
 PlayersHouse_2F_EventScript_CheckWallClock::
 	incrementgamestat GAME_STAT_CHECKED_CLOCK
 	fadescreen FADE_TO_BLACK
 	special Special_ViewWallClock
 	releaseall
 	end
-
-PlayersHouse_2F_EventScript_SetWallClock::
-	fadescreen FADE_TO_BLACK
-	special StartWallClock
-	return
 
 PlayersHouse_2F_Movement_MomEntersMale:
 	delay_8
@@ -671,3 +707,28 @@ PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale:
 EventScript_RunningShoesManual::
 	msgbox PlayersHouse_1F_Text_RunningShoesManual, MSGBOX_SIGN
 	end
+
+PlayersHouse_2F_Text_OpenedTheBox:
+	.string "It's a cardboard box from the move.\p"
+	.string "{PLAYER} opened it up.$"
+
+PlayersHouse_2F_Text_SwitchShoesWithRunningShoes:
+	.string "{PLAYER} switched shoes with the\n"
+	.string "RUNNING SHOES.$"
+
+PlayersHouse_2F_Text_ExplainRunningShoes:
+	.string "The shoes came with instructions.\p"
+	.string "“Press the B Button while wearing these\n"
+	.string "RUNNING SHOES to run extra-fast!”\p"
+	.string "The box also holds a POKéNAV!\p"
+	.string "{PLAYER} put the POKéNAV in the BAG.$"
+
+PlayersHouse_2F_Text_BoxNoRoom:
+	.string "There's something else in the box, but\n"
+	.string "there's no room to carry it.$"
+
+PlayersHouse_2F_Text_BoxIsEmpty:
+	.string "The cardboard box is empty.$"
+
+PlayersHouse_2F_Text_ReceivedPokenav:
+	.string "{PLAYER} received the POKéNAV!$"

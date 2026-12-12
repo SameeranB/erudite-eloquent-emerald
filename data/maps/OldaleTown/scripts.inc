@@ -1,13 +1,42 @@
 OldaleTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, OldaleTown_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, OldaleTown_OnFrame
 	.byte 0
+
+OldaleTown_OnFrame:
+	map_script_2 VAR_BIRCH_LAB_STATE, 3, OldaleTown_EventScript_RivalFollowerSplit
+	.2byte 0
+
+@ First arrival at Oldale with the rival still following: the rival splits off here
+@ and resumes the ordinary rival role (Route 103 battle, then the Oldale departure beat).
+OldaleTown_EventScript_RivalFollowerSplit::
+	lockall
+	setvar VAR_BIRCH_LAB_STATE, 5
+	checkfollowernpc
+	goto_if_eq VAR_RESULT, FALSE, OldaleTown_EventScript_RivalFollowerSplitDone
+	msgbox OldaleTown_Text_RivalFollowerSplit, MSGBOX_DEFAULT
+	closemessage
+	destroyfollowernpc
+	clearflag FLAG_HIDE_ROUTE_103_RIVAL
+OldaleTown_EventScript_RivalFollowerSplitDone::
+	releaseall
+	end
+
+OldaleTown_Text_RivalFollowerSplit:
+	.string "I'm going to split off here - there's\n"
+	.string "some research I need to do first.\p"
+	.string "Fill out your team, then meet me up\n"
+	.string "north on ROUTE 103.\p"
+	.string "When both our teams are ready, we'll\n"
+	.string "finally settle who's tougher!$"
 
 OldaleTown_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	setflag FLAG_VISITED_OLDALE_TOWN
-	call_if_unset FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_BlockWestEntrance
+	@ A4: west exit toward Route 102 stays blocked until the 6-party gate is cleared
+	@ (VAR_OLDALE_TOWN_STATE becomes 1 when the gate opens).
+	call_if_eq VAR_OLDALE_TOWN_STATE, 0, OldaleTown_EventScript_BlockWestEntrance
 	call_if_unset FLAG_RECEIVED_POTION_OLDALE, OldaleTown_EventScript_MoveMartEmployee
-	call_if_set FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_SetOldaleState
 	end
 
 @ This script seems pointless because nothing uses VAR_OLDALE_TOWN_STATE
@@ -198,17 +227,28 @@ OldaleTown_EventScript_FootprintsMan::
 	release
 	end
 
+@ The west exit toward Route 102 / Petalburg stays blocked until the Route 103
+@ rival is defeated (that battle sets VAR_OLDALE_TOWN_STATE to 1, which retires
+@ this coord trigger). No party check or battle happens here anymore.
 OldaleTown_EventScript_BlockedPath::
 	lockall
 	applymovement LOCALID_PLAYER, OldaleTown_Movement_PlayerStepBack
 	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_BackUp
 	waitmovement 0
-	msgbox OldaleTown_Text_WaitDontComeInHere, MSGBOX_DEFAULT
+	msgbox OldaleTown_Text_FinishBusinessOnRoute103, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_FOOTPRINTS_MAN, OldaleTown_Movement_ReturnToOriginalPosition
 	waitmovement 0
 	releaseall
 	end
+
+OldaleTown_Text_FinishBusinessOnRoute103:
+	.string "Hold on - the road west is no place\n"
+	.string "to be just yet.\p"
+	.string "Your rival's waiting on ROUTE 103,\n"
+	.string "to the north.\p"
+	.string "Build up your team and settle things\n"
+	.string "with them first.$"
 
 OldaleTown_EventScript_NotBlockingPath::
 	msgbox OldaleTown_Text_FinishedSketchingFootprints, MSGBOX_DEFAULT

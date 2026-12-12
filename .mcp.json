@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vgc-meta": {
+      "command": "pnpm",
+      "args": ["--dir", "/Users/caronex/Work/Personal/PokemonChampions/app", "exec", "vite-node", "scripts/mcp/server.ts"]
+    }
+  }
+}

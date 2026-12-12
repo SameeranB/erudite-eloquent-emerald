@@ -320,11 +320,11 @@ PlayersHouse_1F_Text_ItsOverWeMissedHim:
 	.string "Too bad.$"
 
 PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:
-	.string "Oh, yes.\n"
-	.string "One of DAD's friends lives in town.\p"
-	.string "PROF. BIRCH is his name.\p"
-	.string "He lives right next door, so you should\n"
-	.string "go over and introduce yourself.$"
+	.string "A kid about your age lives right next\n"
+	.string "door.\p"
+	.string "Why don't you go introduce yourself?\n"
+	.string "I hear they're setting out on a\l"
+	.string "journey too.$"
 
 PlayersHouse_1F_Text_SeeYouHoney:
 	.string "MOM: See you, honey!$"
@@ -368,8 +368,11 @@ PlayersHouse_1F_Text_Vigoroth2:
 	.string "Huggoh, uggo uggo…$"
 
 PlayersHouse_1F_Text_ReportFromPetalburgGym:
-	.string "INTERVIEWER: …We brought you this\n"
-	.string "report from in front of PETALBURG GYM.$"
+	.string "…And that's the latest from PETALBURG\n"
+	.string "GYM, where LEADER NORMAN remains\l"
+	.string "undefeated.\p"
+	.string "TRAINERS hoping for a badge will have\n"
+	.string "to get through your father first!$"
 
 PlayersHouse_1F_Text_TheresAMovieOnTV:
 	.string "There is a movie on TV.\p"
